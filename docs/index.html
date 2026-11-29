@@ -121,7 +121,7 @@ code { font-size: 12px; background: var(--surface-0); padding: 1px 4px; border-r
 const TABS = [["mentions","언급"],["complete","완결"],["trend","추이"],["dict","줄임말 사전"],["check","검수"],["metrics","지표"]];
 const VIEW = document.getElementById("view");
 const REPO = "https://github.com/Janggal-C/dc-completed-novels";
-let R, tab = location.hash.slice(1) || "mentions", sel = {}, onlyNew = false, MEN = null, menKind = "monthly", compKind = "monthly", trendKind = "mentions", menFilter = "all";
+let R, tab = location.hash.slice(1).split("?")[0] || "mentions", sel = {}, onlyNew = false, MEN = null, menKind = "monthly", compKind = "monthly", trendKind = "mentions", menFilter = "all";
 if (tab === "monthly" || tab === "quarterly") { compKind = tab; tab = "complete"; }   // 예전 주소 호환
 // 탭 안의 하위 탭 (월별/분기별, 언급/완결)
 const subTabs = (items, cur, attr) => `<div class="pbtns" style="--cols:${items.length};margin-bottom:10px">${items.map(([k, v]) =>
@@ -324,8 +324,30 @@ function dict() {
   const ds = R.dict_stats || {};
   VIEW.innerHTML = `<div class="card"><div class="t">줄임말 사전 ${ds.aliases ?? R.dictionary.length}개</div>
     <div class="muted">고칠 게 있으면 <b>검수</b> 탭에서 입력하세요.</div>
-    <table style="margin-top:8px"><tr><th>줄임말</th><th>정식 제목</th></tr>
-    ${R.dictionary.map(d => `<tr><td>${esc(d.alias)}</td><td>${wt(d)}${d.author ? `<span class="au">${esc(d.author)}</span>` : ""}${d.needs_review ? `<span class="badge warn">확인 필요</span>` : ""}</td></tr>`).join("")}</table></div>`;
+    <input class="inp" id="dq" type="search" placeholder="줄임말·제목·작가 검색 (띄어쓰기 무시)" autocomplete="off" style="margin-top:8px;width:100%;box-sizing:border-box">
+    <div class="muted" id="dn" style="margin-top:4px"></div>
+    <table style="margin-top:8px"><thead><tr><th>줄임말</th><th>정식 제목</th></tr></thead><tbody id="db"></tbody></table></div>`;
+  // 검색: 줄임말·정식 제목·작가를 띄어쓰기·기호·대소문자 무시하고 부분 일치. 같은 작품의 다른 줄임말도 함께 보여 줌
+  const nk = s => String(s || "").toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎ]/g, "");
+  const rows = R.dictionary.map(d => ({ d, k: nk(d.alias) + "\u0001" + nk(d.title) + "\u0001" + nk(d.author),
+    h: `<tr><td>${esc(d.alias)}</td><td>${wt(d)}${d.author ? `<span class="au">${esc(d.author)}</span>` : ""}${d.needs_review ? `<span class="badge warn">확인 필요</span>` : ""}</td></tr>` }));
+  const body = document.getElementById("db"), cnt = document.getElementById("dn"), inp = document.getElementById("dq");
+  const show = () => {
+    const q = nk(inp.value);
+    let hit = q ? rows.filter(r => r.k.includes(q)) : rows;
+    if (q) {   // 맞은 작품의 다른 줄임말도 같이
+      const ts = new Set(hit.map(r => r.d.title));
+      hit = rows.filter(r => ts.has(r.d.title));
+      hit.sort((a, b) => (a.d.title < b.d.title ? -1 : a.d.title > b.d.title ? 1 : 0));
+    }
+    body.innerHTML = hit.length ? hit.map(r => r.h).join("") : `<tr><td colspan="2" class="muted">찾는 줄임말이 없습니다. 검수 탭에서 알려 주세요.</td></tr>`;
+    cnt.textContent = q ? `${new Set(hit.map(r => r.d.title)).size}개 작품 · 줄임말 ${hit.length}개` : "";
+    try { history.replaceState(null, "", q ? `#dict?q=${encodeURIComponent(inp.value)}` : location.pathname + location.search + "#dict"); } catch (e) {}
+  };
+  const m0 = /[#&?]q=([^&]*)/.exec(location.hash);
+  if (m0) { try { inp.value = decodeURIComponent(m0[1]); } catch (e) {} }
+  inp.addEventListener("input", show);
+  show();
 }
 
 let checkMode = "review";
