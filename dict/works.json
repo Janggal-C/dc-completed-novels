@@ -4201,6 +4201,12 @@
   "source": "https://novelpia.com/novel/434008",
   "title": "반룡이지만 며느리는 안 할 거예요!"
  },
+ "반전심장": {
+  "added": "2026-11-30",
+  "needs_review": true,
+  "source": "https://arca.live/b/novelchannel/184311178",
+  "title": "반전심장"
+ },
  "반지성주의마왕의세계침략": {
   "added": "2026-11-24",
   "author": "뚜근남",
@@ -4978,12 +4984,12 @@
  },
  "선협에서땅굴을숨김": {
   "added": "2026-11-25",
-  "needs_review": false,
+  "needs_review": true,
   "platform": "네이버 시리즈",
   "reviewed": "claude-2026-11-25",
   "source": "https://series.naver.com/novel/detail.series?productNo=14943043",
   "status": "연재중",
-  "status_checked": "2026-11-25",
+  "status_checked": "2026-11-30",
   "status_source": "google-bulk",
   "title": "선협에서 땅굴을 숨김"
  },
@@ -7798,6 +7804,16 @@
   "source": "https://www.inven.co.kr/board/lol/4625/3347784",
   "title": "재앙을 입양하다"
  },
+ "재혼황후": {
+  "added": "2026-11-30",
+  "author": "알파타르트",
+  "platform": "네이버 시리즈",
+  "source": "https://series.naver.com/novel/detail.series?productNo=3713078",
+  "status": "완결",
+  "status_checked": "2026-11-30",
+  "status_source": "google-bulk",
+  "title": "재혼 황후"
+ },
  "저그런악녀아닌데요": {
   "added": "2026-11-25",
   "needs_review": false,
@@ -8317,6 +8333,12 @@
   "platform": "노벨피아",
   "source": "https://novelpia.com/novel/427921",
   "title": "주술사들이 집착하는 천재 대장장이가 되었다"
+ },
+ "주식으로돈벌어써": {
+  "added": "2026-11-30",
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/464035",
+  "title": "주식으로 돈벌어써"
  },
  "주인공의키다리아저씨": {
   "added": "2026-11-25",
