@@ -4984,9 +4984,9 @@
  },
  "선협에서땅굴을숨김": {
   "added": "2026-11-25",
-  "needs_review": true,
+  "needs_review": false,
   "platform": "네이버 시리즈",
-  "reviewed": "claude-2026-11-25",
+  "reviewed": "ai-2026-11-30",
   "source": "https://series.naver.com/novel/detail.series?productNo=14943043",
   "status": "연재중",
   "status_checked": "2026-11-30",
