@@ -393,12 +393,6 @@
   "status_source": "google-bulk",
   "title": "K-문화의 제왕"
  },
- "mol배움의어머니": {
-  "added": "2026-11-25",
-  "platform": "네이버 시리즈",
-  "source": "https://series.naver.com/novel/detail.series?productNo=9646714",
-  "title": "MOL: 배움의 어머니"
- },
  "ntr게임속전쟁영웅은죽고싶다": {
   "added": "2026-11-24",
   "author": "언덕궁뎅이",
@@ -3191,15 +3185,6 @@
   "status_source": "google-bulk",
   "title": "마법소녀 아저씨"
  },
- "마법소녀의마녀재판": {
-  "added": "2026-11-25",
-  "author": "Acacia",
-  "needs_review": false,
-  "platform": "노벨피아",
-  "reviewed": "claude-2026-11-25",
-  "source": "https://novelpia.com/novel/455129",
-  "title": "마법소녀의 마녀재판"
- },
  "마법소녀의의무축하해": {
   "added": "2026-11-25",
   "author": "정신나간거같애",
@@ -4200,12 +4185,6 @@
   "platform": "노벨피아",
   "source": "https://novelpia.com/novel/434008",
   "title": "반룡이지만 며느리는 안 할 거예요!"
- },
- "반전심장": {
-  "added": "2026-11-30",
-  "needs_review": true,
-  "source": "https://arca.live/b/novelchannel/184311178",
-  "title": "반전심장"
  },
  "반지성주의마왕의세계침략": {
   "added": "2026-11-24",
@@ -8336,6 +8315,7 @@
  },
  "주식으로돈벌어써": {
   "added": "2026-11-30",
+  "needs_review": false,
   "platform": "노벨피아",
   "source": "https://novelpia.com/novel/464035",
   "title": "주식으로 돈벌어써"
