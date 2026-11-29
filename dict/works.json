@@ -1064,7 +1064,6 @@
  },
  "괴담동아리": {
   "added": "2026-11-24",
-  "author": "미확인",
   "needs_review": false,
   "platform": "미확인",
   "source": "https://page.kakao.com/content/64320961",
@@ -10188,7 +10187,6 @@
  },
  "회귀수선전": {
   "added": "2026-11-24",
-  "author": "미확인",
   "needs_review": false,
   "platform": "네이버 시리즈",
   "reviewed": "claude-2026-11-25",
