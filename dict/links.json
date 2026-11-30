@@ -31,6 +31,13 @@
   },
   "via": "google"
  },
+ "게임속재해병이야기": {
+  "checked": "2026-11-30",
+  "links": {
+   "novelpia": "https://novelpia.com/novel/380787"
+  },
+  "via": "claude"
+ },
  "게임속지휘관이되었다": {
   "checked": "2026-11-25",
   "links": {
@@ -52,6 +59,13 @@
    "novelpia": "https://novelpia.com/novel/16366"
   },
   "via": "google"
+ },
+ "내성좌가갤러리콘만보냄": {
+  "checked": "2026-11-29",
+  "links": {
+   "novelpia": "https://novelpia.com/novel/464072"
+  },
+  "via": "claude"
  },
  "다크판타지속첩보요원": {
   "checked": "2026-11-26",
@@ -102,6 +116,10 @@
  },
  "무직백수계백순": {
   "checked": "2026-11-28",
+  "miss": true
+ },
+ "묵향다크레이디": {
+  "checked": "2026-12-01",
   "miss": true
  },
  "물을마시는새": {
@@ -296,20 +314,6 @@
   "checked": "2026-11-30",
   "links": {
    "munpia": "https://novel.munpia.com/346981"
-  },
-  "via": "claude"
- },
- "내성좌가갤러리콘만보냄": {
-  "checked": "2026-11-29",
-  "links": {
-   "novelpia": "https://novelpia.com/novel/464072"
-  },
-  "via": "claude"
- },
- "게임속재해병이야기": {
-  "checked": "2026-11-30",
-  "links": {
-   "novelpia": "https://novelpia.com/novel/380787"
   },
   "via": "claude"
  }
