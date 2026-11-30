@@ -60,6 +60,9 @@ def _samples(keys, n=8):
     return out
 
 
+JOSA = set("은는이가을를에의도인과와로")  # 이름 끝에 붙은 조사 (기계공주에·기계공주인 같은 꼴, 2026-12-01)
+
+
 def in_order(alias, title):
     """줄임말 글자가 정식 제목에 순서대로 다 들어 있나 (마먹마 ↛ 약먹는 천재마법사 같은 오연결 힌트용)"""
     it = iter(norm_key(title))
@@ -120,6 +123,12 @@ def audit(days=2, batch=25):
         if c and c["n"] >= 10 and c["co"] >= 0.2:
             h += f"  (주의: 갤 제목의 {int(c['co'] * 100)}%에서 같은 작품의 다른 이름과 함께 쓰임 → 등장인물·작품 속 용어 의심)\n"
         title = works.get(aliases.get(k, ""), {}).get("title", "")
+        base = k[:-1]
+        if len(base) >= 2 and aliases.get(base) == aliases.get(k):
+            if k[-1] in JOSA:
+                h += f"  (주의: 같은 작품의 이름 '{base}'에 조사 '{k[-1]}'가 붙은 꼴 → 줄임말이 아니면 remove. 예: 기계공주에·기계공주인)\n"
+            elif k[-1] == "콘":
+                h += f"  (주의: 같은 작품의 이름 '{base}' + '콘' → 갤러리 콘(이모티콘) 이름이면 remove. 예: 판초콘·괴램콘)\n"
         if title and not in_order(k, title):
             h += ("  (주의: 이름 글자가 연결된 제목에 순서대로 들어 있지 않음 → 오타·숫자 읽기·순서 바꾼 줄임말이 아니면 "
                   "다른 작품 연결 의심. 예시에 연재처·화수·작가가 연결된 작품과 안 맞으면 remove)\n")
