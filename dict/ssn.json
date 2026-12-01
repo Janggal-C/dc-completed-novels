@@ -28,7 +28,7 @@
   "miss": true
  },
  "106호": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "11번째수학여행": {
@@ -131,7 +131,7 @@
   "title": "1년 뒤 죽는 다이묘로 살아남기"
  },
  "21세기대군부인": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "21세기를여행하는무림인을위한안내서": {
@@ -171,7 +171,7 @@
   "title": "25살 박사 졸업 미소녀 버튜버 (아님)"
  },
  "2회차중세사자심왕은뚝배기부터깨고시작한다": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "2회차환관이남성을되찾음": {
@@ -344,11 +344,11 @@
   "miss": true
  },
  "ex급환상술사는딜을못넣는다": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "f1초천재메카닉이운전도잘함": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "fff급관심용사": {
@@ -366,7 +366,7 @@
   "title": "FFF급 관심용사"
  },
  "fff급페미헌터": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "k문화의제왕": {
@@ -529,20 +529,35 @@
   "miss": true
  },
  "ts일인군단": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "ts컨셉방송스트리머": {
-  "checked": "2026-11-25",
-  "miss": true
+  "author": "똥필",
+  "checked": "2026-12-02",
+  "id": 289528,
+  "links": {
+   "novelpia": "https://novelpia.com/novel/330315"
+  },
+  "title": "컨셉방송 스트리머"
  },
  "ts하루살이": {
-  "checked": "2026-11-25",
-  "miss": true
+  "author": "준이사",
+  "checked": "2026-12-02",
+  "id": 327151,
+  "links": {
+   "naver": "https://series.naver.com/novel/detail.series?productNo=14746670"
+  },
+  "title": "하루살이"
  },
  "ts흡혈귀와사냥꾼": {
-  "checked": "2026-11-25",
-  "miss": true
+  "author": "day2day",
+  "checked": "2026-12-02",
+  "id": 300655,
+  "links": {
+   "joara": "https://www.joara.com/book/1454507"
+  },
+  "title": "흡혈귀와 사냥꾼"
  },
  "worm": {
   "checked": "2026-11-25",
@@ -582,7 +597,7 @@
   "miss": true
  },
  "가즈나이트": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "가챠중독자의퓨전펑크생활": {
@@ -846,7 +861,7 @@
   "miss": true
  },
  "겨울의이명": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "격기3반": {
@@ -889,7 +904,7 @@
   "title": "경성의 헌터 아카데미"
  },
  "경신대기근생존기": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "경제왕연산군": {
@@ -1397,7 +1412,7 @@
   "title": "그래도 살아간다."
  },
  "그래도설원입니다": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "그런악질방송안ㅣ에요": {
@@ -1435,7 +1450,7 @@
   "title": "그저 여명일 뿐"
  },
  "근육조선": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "글러먹은빙의": {
@@ -1643,7 +1658,7 @@
   "miss": true
  },
  "나의일러레님": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "나의히어로아카데미아": {
@@ -1712,7 +1727,7 @@
   "title": "나 혼자만 레벨업"
  },
  "나혼자만무림힐러": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "나혼자만솔플러": {
@@ -1765,11 +1780,11 @@
   "miss": true
  },
  "남궁세가고세구": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "남궁형에게배우는보추신공수련기": {
-  "checked": "2026-11-25",
+  "checked": "2026-12-02",
   "miss": true
  },
  "남만야수궁의천재수의사": {
@@ -2901,8 +2916,18 @@
   "title": "러브코미디 엑스트라는 우결을 한다"
  },
  "러스트rust": {
-  "checked": "2026-11-25",
-  "miss": true
+  "author": "글라딘",
+  "checked": "2026-12-02",
+  "done": true,
+  "id": 121789,
+  "links": {
+   "kakao": "https://page.kakao.com/content/59557835",
+   "munpia": "https://novel.munpia.com/279551",
+   "naver": "https://series.naver.com/novel/detail.series?productNo=6721981"
+  },
+  "r": 3.49,
+  "rc": 109,
+  "title": "러스트"
  },
  "럽코속서브남주가되었다": {
   "author": "플로오옷",
