@@ -13,6 +13,7 @@ import gzip
 import json
 import sys
 import time
+from datetime import timedelta
 from pathlib import Path
 
 from .common import FULL_STATE, TITLES_DIR, checkpoint, load_config, now_kst, read_json, write_json
@@ -95,7 +96,10 @@ def run(max_minutes=None, verbose=False):
                 fresh = [r for r in rows if r["no"] > (st["newest"] or 0)]
                 buf += fresh
                 stats["pages"] += 1
-                if len(fresh) < len(rows) or not rows:
+                # 지난번 최신 글을 만난 페이지에서 멈춘다. 단 새 글 사이에 번호가 작은 글이 한두 개 끼는 일이
+                # 있어서(2026-12-01: 3·5페이지에서 일찍 멈춰 17~22시·4~7시 글 약 1,100개를 놓침)
+                # 페이지의 절반 이상이 이미 본 글일 때만 멈춘다 (경계 페이지 다음 한 장을 더 볼 뿐)
+                if not rows or (len(rows) - len(fresh)) * 2 >= len(rows):
                     break
                 n += 1
             if buf:
@@ -286,11 +290,15 @@ def run_segment(k, max_minutes=None, verbose=False):
     return stats
 
 
-def fill_gaps(min_gap=300):
-    """저장된 제목에서 글번호가 크게 빈 구간을 찾아 그 부분만 다시 받는다"""
+def fill_gaps(min_gap=40, recent_days=10):
+    """저장된 제목에서 글번호가 크게 빈 구간을 찾아 그 부분만 다시 받는다.
+    평소 삭제로 생기는 번호 틈은 40 안쪽이라(2026-12-01 전체 기준 40 넘는 틈 4개뿐) 40 넘으면 수집 구멍으로 본다.
+    오래된 틈(대량 삭제)은 이미 다시 받아 봤으니 최근 며칠 것만 본다 (전에는 300 넘는 것만 → 2.5시간 144개 구멍을 못 채움)"""
     t = load_titles()
     nos = sorted(t)
-    gaps = [(nos[i], nos[i + 1]) for i in range(len(nos) - 1) if nos[i + 1] - nos[i] > min_gap]
+    since = str(now_kst().date() - timedelta(days=recent_days))
+    gaps = [(nos[i], nos[i + 1]) for i in range(len(nos) - 1)
+            if nos[i + 1] - nos[i] > min_gap and t[nos[i + 1]]["date"][:10] >= since]
     print(f"빈 구간 {len(gaps)}개: {gaps}")
     L = Lister(load_config())
     total = 0

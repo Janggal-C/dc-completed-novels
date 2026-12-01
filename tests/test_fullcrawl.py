@@ -92,3 +92,30 @@ def segments():
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "seg":
     segments()
+
+
+def incremental():
+    """증분 수집: 새 글 사이에 번호 작은 글이 하나 끼어 있어도 지난번 최신 글까지 다 받는지 (2026-12-01 구멍)"""
+    tmp = Path(tempfile.mkdtemp()) / "repo"
+    shutil.copytree(SRC, tmp, ignore=shutil.ignore_patterns(".git", "data", "__pycache__"))
+    sys.path.insert(0, str(tmp))
+    os.chdir(tmp)
+    from src import fullcrawl
+    newest = 500000
+    live = [{"no": newest + 1000 - i, "title": "새글", "date": "2026-12-01 20:00:00", "writer": "w"} for i in range(1000)]
+    live += [{"no": newest - i, "title": "옛글", "date": "2026-12-01 10:00:00", "writer": "w"} for i in range(500)]
+    live.insert(250, {"no": newest - 3000, "title": "끼어든 옛 글", "date": "2026-12-01 09:00:00", "writer": "w"})
+
+    fullcrawl.Lister.page = lambda self, n: [dict(r) for r in live[(n - 1) * 100: n * 100]]
+    fullcrawl.Lister.__init__ = lambda self, cfg: None
+    fullcrawl.write_json(fullcrawl.FULL_STATE, {"done": True, "newest": newest, "cutoff": "2026-01-01"})
+    st = fullcrawl.run(max_minutes=1)
+    got = fullcrawl.load_titles()
+    missing = {newest + 1 + i for i in range(1000)} - set(got)
+    print(f"[증분] 새 글 {st['new']} · 빠짐 {len(missing)} · {st['pages']}페이지")
+    assert not missing, sorted(missing)[:10]
+    print("✅ 끼어든 옛 글이 있어도 증분 수집 빠짐 없음")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "inc":
+    incremental()
