@@ -2868,7 +2868,7 @@
  },
  "러브코미디를후피집모드로시작했다": {
   "author": "내가읽고싶은걸씀",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 288742,
   "links": {
    "novelpia": "https://novelpia.com/novel/426643"
@@ -2879,7 +2879,7 @@
  },
  "러브코미디속금태양이되었다": {
   "author": "밤이오는잠",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 288575,
   "links": {
    "novelpia": "https://novelpia.com/novel/434564"
@@ -2888,7 +2888,7 @@
  },
  "러브코미디속엑스트라는너무잘생겨졌다": {
   "author": "별밤바",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "done": true,
   "id": 289542,
   "links": {
@@ -2900,7 +2900,7 @@
  },
  "러브코미디속오타쿠군이되었다": {
   "author": "절제력키우기",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 289464,
   "links": {
    "novelpia": "https://novelpia.com/novel/426751"
@@ -2909,11 +2909,13 @@
  },
  "러브코미디엑스트라는우결을한다": {
   "author": "몰입력",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 288609,
   "links": {
    "novelpia": "https://novelpia.com/novel/375844"
   },
+  "r": 0.5,
+  "rc": 1,
   "title": "러브코미디 엑스트라는 우결을 한다"
  },
  "러스트rust": {
@@ -2932,7 +2934,7 @@
  },
  "럽코속서브남주가되었다": {
   "author": "플로오옷",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 316775,
   "links": {
    "novelpia": "https://novelpia.com/novel/437116"
@@ -2945,7 +2947,7 @@
  },
  "로판속공무원": {
   "author": "보르지긴",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 288641,
   "links": {
    "novelpia": "https://novelpia.com/novel/97161"
@@ -2956,7 +2958,7 @@
  },
  "로판속금태양남부제독이되었다": {
   "author": "훈타멜론",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 288716,
   "links": {
    "novelpia": "https://novelpia.com/novel/403821"
@@ -2969,7 +2971,7 @@
  },
  "로판속벌레술사가되었다": {
   "author": "mayve",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 288639,
   "links": {
    "novelpia": "https://novelpia.com/novel/419375"
@@ -3000,19 +3002,19 @@
  },
  "로판속주인공이나만좋아함": {
   "author": "버베나",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "done": true,
   "id": 289463,
   "links": {
    "novelpia": "https://novelpia.com/novel/347085"
   },
   "r": 4.19,
-  "rc": 29,
+  "rc": 32,
   "title": "로판 속 주인공이 나만 좋아함"
  },
  "로판속집착당하는인질이되었다": {
   "author": "빅게임헌터",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 289495,
   "links": {
    "novelpia": "https://novelpia.com/novel/414725"
@@ -3042,7 +3044,7 @@
  },
  "로판속호구황태자는이제없다": {
   "author": "민트초코주먹밥",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 288549,
   "links": {
    "novelpia": "https://novelpia.com/novel/419050"
@@ -3142,7 +3144,7 @@
  },
  "마나살돈없어서인방함": {
   "author": "시엘클레",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 288624,
   "links": {
    "novelpia": "https://novelpia.com/novel/156911"
@@ -3182,14 +3184,14 @@
  },
  "마도서를줍다마법사가되다": {
   "author": "방구석와룡",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 273207,
   "links": {
    "munpia": "https://www.munpia.com/novel/detail/477135",
    "naver": "https://series.naver.com/novel/detail.series?productNo=13627231"
   },
-  "r": 3.31,
-  "rc": 24,
+  "r": 3.32,
+  "rc": 25,
   "title": "마도서를 줍다 마법사가 되다"
  },
  "마도아카데미의물리학자": {
@@ -3206,7 +3208,7 @@
  },
  "마도유화": {
   "author": "흙마법사",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 321978,
   "links": {
    "novelpia": "https://novelpia.com/novel/368823"
@@ -3250,7 +3252,7 @@
  },
  "마두아니라니까요": {
   "author": "십삼중수소",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 331962,
   "links": {
    "novelpia": "https://novelpia.com/novel/461112"
@@ -3274,7 +3276,7 @@
  },
  "마법대학에서살아남기": {
   "author": "우물안청개구리",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 289566,
   "links": {
    "novelpia": "https://novelpia.com/novel/307276"
@@ -3287,7 +3289,7 @@
  },
  "마법소녀ㄴ은은퇴하고싶다": {
   "author": "에스필아",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 289449,
   "links": {
    "novelpia": "https://novelpia.com/novel/347507"
@@ -3298,7 +3300,7 @@
  },
  "마법소녀가승리한세계": {
   "author": "대벌레",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 288942,
   "links": {
    "novelpia": "https://novelpia.com/novel/397166"
@@ -3320,7 +3322,7 @@
  },
  "마법소녀아저씨": {
   "author": "냥둘러치기",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 104782,
   "links": {
    "joara": "https://www.joara.com/book/1419209",
@@ -3356,7 +3358,7 @@
  },
  "마법좋아좋아좋아": {
   "author": "두유하이볼",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "done": true,
   "id": 289513,
   "links": {
@@ -3376,13 +3378,13 @@
  },
  "마법학교마법사로살아가는법": {
   "author": "글쓰는기계",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 119355,
   "links": {
    "kakao": "https://page.kakao.com/content/57668776"
   },
   "r": 3.74,
-  "rc": 511,
+  "rc": 515,
   "title": "마법학교 마법사로 살아가는 법"
  },
  "마법학교불륜천재": {
@@ -3413,7 +3415,7 @@
  },
  "마왕에게잡혀계시다면당근을흔들어주세요": {
   "author": "제리사촌",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 240072,
   "links": {
    "kakao": "https://page.kakao.com/content/69562372"
@@ -3459,11 +3461,13 @@
  },
  "마종의성녀가됐다": {
   "author": "얽히고설킨",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 331979,
   "links": {
    "novelpia": "https://novelpia.com/novel/455541"
   },
+  "r": 3.5,
+  "rc": 2,
   "title": "마종의 성녀가 됐다"
  },
  "마지막바이킹": {
@@ -3497,7 +3501,7 @@
  },
  "막장드라마의엔딩에빙의했다": {
   "author": "핏콩",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 288409,
   "links": {
    "munpia": "https://www.munpia.com/novel/detail/568983",
@@ -3542,7 +3546,7 @@
  },
  "말랑한길드장님": {
   "author": "saya",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 324412,
   "links": {
    "novelpia": "https://novelpia.com/novel/350139"
@@ -3551,7 +3555,7 @@
  },
  "망겜의힐러": {
   "author": "검미성",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "done": true,
   "id": 149481,
   "links": {
@@ -3559,22 +3563,24 @@
    "munpia": "https://novel.munpia.com/328421",
    "naver": "https://series.naver.com/novel/detail.series?productNo=9951104"
   },
-  "r": 3.79,
-  "rc": 121,
+  "r": 3.8,
+  "rc": 123,
   "title": "망겜의 힐러"
  },
  "망나니용사를너무잘키웠다": {
   "author": "리틀빅",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 289455,
   "links": {
    "novelpia": "https://novelpia.com/novel/355198"
   },
+  "r": 5.0,
+  "rc": 1,
   "title": "망나니 용사를 너무 잘 키웠다"
  },
  "망한교단의성기사": {
   "author": "제이허빈",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "done": true,
   "id": 264043,
   "links": {
@@ -3600,7 +3606,7 @@
  },
  "망한영지의여기사가됐다": {
   "author": "O동글군O",
-  "checked": "2026-11-25",
+  "checked": "2026-12-03",
   "id": 288828,
   "links": {
    "novelpia": "https://novelpia.com/novel/348150"
