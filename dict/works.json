@@ -8738,8 +8738,9 @@
  },
  "천재소꿉친구의기둥서방": {
   "added": "2026-12-03",
-  "needs_review": true,
+  "needs_review": false,
   "platform": "노벨피아",
+  "reviewed": "ai-2026-12-03",
   "source": "https://novelpia.com/novel/468157",
   "title": "천재소꿉친구의 기둥서방"
  },
