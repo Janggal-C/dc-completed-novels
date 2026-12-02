@@ -5969,10 +5969,11 @@
  },
  "아포칼립스를걷는우체부": {
   "added": "2026-11-25",
+  "author": "오드로버",
   "platform": "네이버 시리즈",
   "source": "https://series.naver.com/novel/detail.series?productNo=11467915",
   "status": "연재중",
-  "status_checked": "2026-11-25",
+  "status_checked": "2026-12-03",
   "status_source": "google-bulk",
   "title": "아포칼립스를 걷는 우체부"
  },
@@ -6784,6 +6785,13 @@
   "platform": "네이버 웹툰",
   "source": "https://m.comic.naver.com/webtoon/list?titleId=837504",
   "title": "오늘의 한요일은 여자다"
+ },
+ "오디세우스의부하는살고싶다": {
+  "added": "2026-12-03",
+  "author": "엔도트로피",
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/451572",
+  "title": "오디세우스의 부하는 살고 싶다"
  },
  "오라전대피스메이커": {
   "added": "2026-11-25",
@@ -8727,6 +8735,13 @@
   "status_checked": "2026-11-24",
   "status_source": "google-bulk",
   "title": "천재 뉴비의 흡수수선전"
+ },
+ "천재소꿉친구의기둥서방": {
+  "added": "2026-12-03",
+  "needs_review": true,
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/468157",
+  "title": "천재소꿉친구의 기둥서방"
  },
  "천재타자가강속구를숨김": {
   "added": "2026-11-25",
