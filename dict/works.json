@@ -9340,7 +9340,7 @@
  },
  "통속의뇌가멸망한세상에서살아남는법": {
   "added": "2026-11-25",
-  "needs_review": false,
+  "needs_review": true,
   "platform": "네이버 시리즈",
   "reviewed": "claude-2026-11-25",
   "source": "https://series.naver.com/novel/detail.series?productNo=14164173",
