@@ -2419,6 +2419,16 @@
   "status_source": "google-bulk",
   "title": "더스트 [ DUST ]"
  },
+ "더판타즈마": {
+  "added": "2026-12-05",
+  "needs_review": true,
+  "platform": "문피아",
+  "source": "https://m.munpia.com/novel/detail/591295",
+  "status": "연재중",
+  "status_checked": "2026-12-05",
+  "status_source": "google-bulk",
+  "title": "더 판타즈마"
+ },
  "던전갤러리의무시무시한뉴비": {
   "added": "2026-11-24",
   "author": "박연진",
@@ -9958,7 +9968,7 @@
  },
  "헌터때려치고인방함": {
   "added": "2026-11-25",
-  "needs_review": false,
+  "needs_review": true,
   "platform": "노벨피아",
   "reviewed": "claude-2026-11-25",
   "source": "https://namu.wiki/w/%ED%97%8C%ED%84%B0%20%EB%95%8C%EB%A0%A4%EC%B9%98%EA%B3%A0%20%EC%9D%B8%EB%B0%A9%ED%95%A8",
