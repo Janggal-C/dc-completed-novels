@@ -9968,9 +9968,9 @@
  },
  "헌터때려치고인방함": {
   "added": "2026-11-25",
-  "needs_review": true,
+  "needs_review": false,
   "platform": "노벨피아",
-  "reviewed": "claude-2026-11-25",
+  "reviewed": "ai-2026-12-05",
   "source": "https://namu.wiki/w/%ED%97%8C%ED%84%B0%20%EB%95%8C%EB%A0%A4%EC%B9%98%EA%B3%A0%20%EC%9D%B8%EB%B0%A9%ED%95%A8",
   "status": "연재중",
   "status_checked": "2026-11-25",
