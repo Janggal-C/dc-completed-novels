@@ -29,4 +29,11 @@ assert r["status"] == "예전 완결", r
 r = judge([P("06-26", f"w{i}") for i in range(10)], [], official="연재중")
 assert r["status"] == "연재중", r
 
+# 단 '연재중'을 확인한 날 뒤에 완결이 몰리면 완결 (확인 뒤 완결된 것)
+r = judge([P("06-26", f"w{i}") for i in range(10)], [], official="연재중", official_date="2026-06-01")
+assert r["status"] == "완결" and r["date"] == "2026-06-26", r
+# 확인한 날 전의 버스트는 그대로 연재중
+r = judge([P("06-26", f"w{i}") for i in range(10)], [], official="연재중", official_date="2026-07-01")
+assert r["status"] == "연재중", r
+
 print("✅ 완결 상태 판정 테스트 통과")

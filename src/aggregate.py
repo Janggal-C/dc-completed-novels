@@ -97,7 +97,8 @@ def run(cfg=None, run_stats=None, partial=False):
         if not c:
             continue
         statuses[wid] = judge_status(c, against.get(wid, []), works.get(wid, {}).get("status"),
-                                     first_day, cfg.get("status", {}))
+                                     first_day, cfg.get("status", {}),
+                                     official_date=works.get(wid, {}).get("status_checked"))
     # 완결작만, 완결일 이후의 언급만 센다.
     # 언급 = 전체 글 제목에서 사전 대조로 찾은 하루 단위 작성자 수 (언급 탭과 같은 기준).
     # 완결 글(C)은 완결 여부·완결일 판정에만 쓴다.

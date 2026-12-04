@@ -4,6 +4,7 @@
 - 완결 글(C): '완결됐다'로 판정된 제목
 - 반대 증거(Q): 같은 작품의 '완결 아님' 제목 ("언제 완결?", "완결나면 볼거임" 등)
 - 공식 상태: 구글 검색 결과에서 뽑은 연재처 표시(완결/연재중). 있으면 최우선
+  (단 '연재중'을 확인한 날 뒤에 완결 버스트가 났으면 버스트를 따른다)
 
 판정
 1) 완결 버스트: 3일 안에 서로 다른 작성자 3명 이상이 '완결'을 언급한 구간.
@@ -23,7 +24,7 @@ def _d(s):
     return date.fromisoformat(s[:10])
 
 
-def judge(c_posts, q_posts, official=None, data_start=None, cfg=None):
+def judge(c_posts, q_posts, official=None, data_start=None, cfg=None, official_date=None):
     cfg = cfg or {}
     win = cfg.get("burst_days", 3)
     min_w = cfg.get("burst_min_writers", 3)
@@ -65,8 +66,14 @@ def judge(c_posts, q_posts, official=None, data_start=None, cfg=None):
         else:
             out["reason"] = f"근거 부족 (작성자 {len(writers)}명, 완결 글 비율 {ratio:.0%})"
 
-    # 공식 상태(연재처 표시)가 있으면 우선
-    if official == "연재중":
+    # 공식 상태(연재처 표시)가 있으면 우선.
+    # 단 '연재중' 표시를 확인한 날 뒤에 완결 버스트가 났으면 그 사이에 완결된 것 → 버스트 판정을 따른다
+    # (2026-12-05: 독위연이 11-25 '연재중' 확인 뒤 12-03~04 완결됐는데 연재중으로 남았음)
+    stale = bool(official == "연재중" and sig and official_date and out["status"] == "완결"
+                 and sig[0] > _d(official_date))
+    if stale:
+        out["reason"] += f" (연재처 '연재중'은 {_d(official_date):%m/%d} 확인)"
+    elif official == "연재중":
         out["status"], out["reason"] = "연재중", "연재처 표시: 연재중"
     elif official == "완결" and out["status"] not in COUNTED:
         out["status"] = "완결" if sig else "예전 완결"
