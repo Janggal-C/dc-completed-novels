@@ -129,6 +129,10 @@ def audit(days=2, batch=25):
                 h += f"  (주의: 같은 작품의 이름 '{base}'에 조사 '{k[-1]}'가 붙은 꼴 → 줄임말이 아니면 remove. 예: 기계공주에·기계공주인)\n"
             elif k[-1] == "콘":
                 h += f"  (주의: 같은 작품의 이름 '{base}' + '콘' → 갤러리 콘(이모티콘) 이름이면 remove. 예: 판초콘·괴램콘)\n"
+        longer = [o for o, w in aliases.items() if w == aliases.get(k) and o != k and o.startswith(k) and o != w]
+        if longer:
+            h += (f"  (참고: 같은 작품의 이름 '{min(longer, key=len)}'를 더 줄인 꼴 → 예시에 이 이름이 따로 쓰이고 그 작품 얘기면 keep. "
+                  "'더 긴 이름의 일부'라는 이유만으로 remove 하지 않는다. 예: 저그악 ← 저그악녀)\n")
         if title and not in_order(k, title):
             h += ("  (주의: 이름 글자가 연결된 제목에 순서대로 들어 있지 않음 → 오타·숫자 읽기·순서 바꾼 줄임말이 아니면 "
                   "다른 작품 연결 의심. 예시에 연재처·화수·작가가 연결된 작품과 안 맞으면 remove)\n")
