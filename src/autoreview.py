@@ -164,10 +164,15 @@ def audit(days=2, batch=25):
                     w["reviewed"] = "ai-" + now_kst().strftime("%Y-%m-%d")
                 _log("keep", alias=k, work=aliases[k])
     # 이름이 하나도 안 남은 '확인 필요' 작품 정리
-    used = set(aliases.values())
+    # 정식 제목 자신(키 == 작품 id)만 남은 것도 '이름 없음'으로 본다 — 잘못 들어온 단어가 지워지면
+    # 그 단어로 생긴 작품이 정식 제목 이름 하나로 남아 사전·확장에 '확인 필요'로 떠 있었음 (2026-12-06: 더 판타즈마)
+    used = {w for k, w in aliases.items() if k != w}
     for w in list(works):
         if works[w].get("needs_review") and w not in used and works[w].get("source") != "직접 입력":
             works.pop(w)
+            if aliases.get(w) == w:
+                aliases.pop(w)
+            _log("orphan", work=w)
     write_json(ALIASES, aliases)
     write_json(WORKS, works)
     write_json(DICT / "removed.json", sorted(removed))
