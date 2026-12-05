@@ -18,7 +18,7 @@ import re
 import sys
 
 from . import ai
-from .common import ALIASES, AUTHORS, DICT, SEARCH_CACHE, WORKS, load_config, norm_key, read_json, write_json
+from .common import ALIASES, AUTHORS, DATA, DICT, SEARCH_CACHE, WORKS, load_config, norm_key, now_kst, read_json, write_json
 from .judge import add_work, save_alias_dates
 
 # 플랫폼 페이지 제목에 붙는 군더더기
@@ -103,6 +103,9 @@ def run(text):
     unknown_titles = [t for a, t, is_auth in cleaned if not is_auth and norm_key(t) not in works]
     removed = read_json(DICT / "removed.json", [])
     reports_done = read_json(DICT / "reports_done.json", [])
+    # 직접 넣은 이름은 사람(또는 Claude)이 갤 예시로 확인한 것 → AI 검수가 다시 지우지 않게 '확인함' 표시
+    checked = read_json(DATA / "audit_checked.json", {})
+    stamp = "keep-manual-" + now_kst().strftime("%Y-%m-%d")
     fixed = normalize(unknown_titles, cfg["judge"]["model"])
 
     report = []
@@ -136,6 +139,9 @@ def run(text):
         wid = add_work(works, aliases, final, alias=alias, via="직접 입력", force=True, source="직접 입력")
         works[wid]["needs_review"] = False
         cache.pop(k, None)
+        checked[k] = stamp
+        if k in removed:
+            removed.remove(k)
         note = "기존 작품에 연결" if existing else ("새 작품 등록" if final == title else f"새 작품 등록 (표기 수정: {title} → {final})")
         if before and before != final:
             note += f", 이전 연결 '{before}' 대체"
@@ -147,6 +153,7 @@ def run(text):
     write_json(AUTHORS, sorted(set(authors)))
     write_json(DICT / "removed.json", sorted(set(removed)))
     write_json(DICT / "reports_done.json", reports_done)
+    write_json(DATA / "audit_checked.json", checked)
     save_alias_dates("직접 입력")
     msg = "\n".join(report)
     print(msg)
