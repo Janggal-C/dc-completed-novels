@@ -2,7 +2,7 @@
 
 - 처음: 정식 제목으로 검색(/series/?keyword=) → 제목(+작가)이 맞는 작품 → 상세 페이지
 - 이후: 소설넷 주소를 알고 있으니 상세 페이지만. 완결 후 60일 지나고 평가 100개 이상이면 30일, 그 밖은 7일마다 갱신
-- 소설넷에서 못 찾은 작품은 miss 로 기록, 7일마다 다시 검색 (그 사이 구글로 연재처만 채움)
+- 소설넷에서 못 찾은 작품은 miss 로 기록, 다시 검색 간격은 못 찾은 횟수(misses)에 따라 7→14→30일 (그 사이 구글로 연재처만 채움)
 - 소설넷 규칙(robots.txt Crawl-delay: 10)대로 요청 간격 10초
 
 검색 규칙 (못 찾은 작품 분석 결과, 2026-11-25 확정):
@@ -15,9 +15,9 @@
   4) 구글 "제목 웹소설" 1회: 소설넷 페이지 있으면 그걸로 평점까지, 없으면 연재처 작품 페이지 링크만 (주소 형식 검사, 하루 한도 지킴)
   - 작가 이름은 표기가 달라 매칭 필수 조건으로 쓰지 않음 (예: philceta = 똥필). 애매할 때 확인용만.
   - 연재처가 만화·웹툰·출판이면 소설넷·구글 건너뜀
-  - 다 실패하면 7일 뒤 다시
+  - 다 실패하면 7일 뒤 다시, 또 실패하면 14일·30일 (miss_days)
   - 소설넷 완결 표시는 있을 때만 참고, 없으면 무시. 평점은 평가 수 상관없이 표시.
-저장: dict/ssn.json {작품ID: {id, r, rc, done, links, checked} | {miss, checked}}
+저장: dict/ssn.json {작품ID: {id, r, rc, done, links, checked} | {miss, misses, checked}}
 """
 import json
 import re
@@ -190,6 +190,12 @@ BIG_RATINGS = 100        # 평가가 이만큼 이상이면 평점이 거의 안
 REFRESH_DAYS_BIG = 30
 SETTLED_DAYS = 60        # 완결 후 이만큼 지나야 '안정'으로 봄
 REFRESH_DAYS = 7
+MISS_DAYS_MAX = 30
+
+
+def miss_days(v):
+    """못 찾은 작품을 다시 검색할 간격: 1번 못 찾음 7일, 2번 14일, 3번 이상 30일"""
+    return min(MISS_DAYS_MAX, REFRESH_DAYS * 2 ** (max(v.get("misses", 1), 1) - 1))
 
 
 def run(max_minutes=180, limit=None):
@@ -199,7 +205,8 @@ def run(max_minutes=180, limit=None):
     today = now_kst().date()
     # 1) 처음 보는 작품 / 못 찾은 지 7일 지난 작품
     # 2) 평점 갱신: 평가 100개 이상은 30일마다(거의 안 바뀜), 그 밖은 7일마다. 오래된 것부터
-    new = [k for k in works if k not in ssn or (ssn[k].get("miss") and ssn[k].get("checked", "") <= str(today - timedelta(days=7)))]
+    # 못 찾은 작품은 못 찾은 횟수만큼 간격을 늘림(7→14→30일): 11-28 전 miss 336개를 7일 뒤 다시 찾았는데 0개 찾음(2026-12-07)
+    new = [k for k in works if k not in ssn or (ssn[k].get("miss") and ssn[k].get("checked", "") <= str(today - timedelta(days=miss_days(ssn[k]))))]
     # 새 작품은 언급 많은 순서로 먼저 (팝업에 자주 뜨는 작품부터 평점이 붙게)
     try:
         from .mentions import compute
@@ -237,6 +244,8 @@ def run(max_minutes=180, limit=None):
         else:
             d = lookup(c, w)
             stats["miss" if d.get("miss") else "found"] += 1
+            if d.get("miss") and k in ssn and ssn[k].get("miss"):
+                d["misses"] = ssn[k].get("misses", 1) + 1
         d["checked"] = str(today)
         ssn[k] = d
         msg = "없음" if d.get("miss") else f"{d.get('r', '-')} ({d.get('rc', 0)}) {list(d['links'])}"
