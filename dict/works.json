@@ -241,6 +241,16 @@
   "source": "https://novelpia.com/novel/352168",
   "title": "7세 시청가 생존기"
  },
+ "7회차용사의스트리밍": {
+  "added": "2026-12-07",
+  "author": "멍멍킴",
+  "platform": "네이버 시리즈",
+  "source": "https://series.naver.com/novel/detail.series?productNo=12996647",
+  "status": "완결",
+  "status_checked": "2026-12-07",
+  "status_source": "google-bulk",
+  "title": "7회차 용사의 스트리밍"
+ },
  "86에이티식스": {
   "added": "2026-11-25",
   "author": "아사토 아사토",
@@ -1745,7 +1755,8 @@
  },
  "남만야수궁의천재수의사": {
   "added": "2026-11-25",
-  "needs_review": false,
+  "needs_review": true,
+  "platform": "SSN",
   "reviewed": "claude-2026-11-25",
   "source": "https://ssn.so/series/331345/",
   "title": "남만야수궁의 천재 수의사"
@@ -10204,6 +10215,15 @@
   "status_checked": "2026-11-24",
   "status_source": "google-bulk",
   "title": "회귀수선전"
+ },
+ "회귀수선전回歸修仙傳": {
+  "added": "2026-12-07",
+  "platform": "문피아",
+  "source": "https://m.munpia.com/novel/detail/346981",
+  "status": "완결",
+  "status_checked": "2026-12-07",
+  "status_source": "google-bulk",
+  "title": "회귀수선전(回歸修仙傳)"
  },
  "회귀안한헌터만세상을구함": {
   "added": "2026-11-24",
