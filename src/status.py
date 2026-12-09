@@ -13,6 +13,8 @@
 2) 버스트 없음: 완결 글 비율이 60% 이상이고 작성자 3명 이상 → '예전 완결' (데이터 이전에 완결된 작품)
 3) 반대 증거가 압도적 → '연재중'
 4) 그 외(근거 2명 이하 등) → '보류'
+5) 직접 확인한 완결일(works.json `done_date`, 매일 점검이 갤 글로 확인)이 있으면 그것이 최우선
+   (2026-12-10: 3천 년 전 과거 — 7월 연재·11-05 완결인데 버스트가 없어 '예전 완결'/'보류'로 잡혔음)
 '완결'·'예전 완결'만 완결작 순위에 들어가고, 완결일 이후 글만 센다.
 """
 from datetime import date
@@ -24,7 +26,7 @@ def _d(s):
     return date.fromisoformat(s[:10])
 
 
-def judge(c_posts, q_posts, official=None, data_start=None, cfg=None, official_date=None):
+def judge(c_posts, q_posts, official=None, data_start=None, cfg=None, official_date=None, done_date=None):
     cfg = cfg or {}
     win = cfg.get("burst_days", 3)
     min_w = cfg.get("burst_min_writers", 3)
@@ -78,6 +80,11 @@ def judge(c_posts, q_posts, official=None, data_start=None, cfg=None, official_d
     elif official == "완결" and out["status"] not in COUNTED:
         out["status"] = "완결" if sig else "예전 완결"
         out["reason"] = "연재처 표시: 완결"
+
+    # 직접 확인한 완결일이 최우선 (예전 완결로 잘못 잡힌 데이터 기간 안 완결작 바로잡기)
+    if done_date:
+        out["status"], out["date"] = "완결", _d(done_date).isoformat()
+        out["reason"] = f"직접 확인: {_d(done_date):%m/%d} 완결"
 
     # 데이터 시작 직후의 완결은 그 전에 이미 완결됐을 수 있음
     if data_start and out["date"] and out["status"] in COUNTED and (_d(out["date"]) - _d(data_start)).days < 7:

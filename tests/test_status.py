@@ -36,4 +36,10 @@ assert r["status"] == "완결" and r["date"] == "2026-06-26", r
 r = judge([P("06-26", f"w{i}") for i in range(10)], [], official="연재중", official_date="2026-07-01")
 assert r["status"] == "연재중", r
 
+# 직접 확인한 완결일(done_date)이 최우선: 근거 부족·공식 표시 없이도 그 날짜로 완결
+r = judge([P("11-28", "a"), P("12-07", "b")], [], done_date="2026-11-05")
+assert r["status"] == "완결" and r["date"] == "2026-11-05", r
+r = judge([P("06-26", f"w{i}") for i in range(10)], [], official="완결", done_date="2026-06-20")
+assert r["status"] == "완결" and r["date"] == "2026-06-20", r
+
 print("✅ 완결 상태 판정 테스트 통과")
