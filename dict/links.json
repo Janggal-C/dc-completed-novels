@@ -145,8 +145,11 @@
   "miss": true
  },
  "물을마시는새": {
-  "checked": "2026-11-27",
-  "miss": true
+  "checked": "2026-12-11",
+  "links": {
+   "novelpia": "https://novelpia.com/novel/279"
+  },
+  "via": "google"
  },
  "미궁기담": {
   "checked": "2026-11-26",
@@ -160,7 +163,7 @@
   "miss": true
  },
  "서큐버스퀸마왕님의특명이다": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-11",
   "miss": true
  },
  "선녀로착각당했다": {
@@ -325,7 +328,7 @@
   "miss": true
  },
  "하오문전": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-11",
   "miss": true
  },
  "할케기니아씰브레이커": {

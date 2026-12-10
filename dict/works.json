@@ -649,9 +649,19 @@
   "status_source": "google-bulk",
   "title": "가챠 중독자의 퓨전펑크 생활"
  },
+ "간택": {
+  "added": "2026-12-11",
+  "needs_review": true,
+  "platform": "네이버 시리즈",
+  "source": "https://series.naver.com/novel/detail.series?productNo=8872628",
+  "status": "완결",
+  "status_checked": "2026-12-11",
+  "status_source": "google-bulk",
+  "title": "간택"
+ },
  "갑자기여친이생겼다": {
   "added": "2026-11-25",
-  "needs_review": false,
+  "needs_review": true,
   "platform": "노벨피아",
   "reviewed": "claude-2026-11-25",
   "source": "https://novelpia.com/novel/427980",
@@ -1922,6 +1932,7 @@
  },
  "내성좌가갤러리콘만보냄": {
   "added": "2026-11-27",
+  "author": "준호킴",
   "needs_review": false,
   "platform": "노벨피아",
   "source": "https://arca.live/b/bser/187913352",
@@ -2134,6 +2145,12 @@
   "reviewed": "claude-2026-11-25",
   "source": "https://product.kyobobook.co.kr/detail/S000001660868",
   "title": "니세코이"
+ },
+ "다시신입생이되었다": {
+  "added": "2026-12-11",
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/456185",
+  "title": "다시 신입생이 되었다"
  },
  "다크게이머": {
   "added": "2026-11-25",
@@ -2496,6 +2513,14 @@
   "excluded": "웹소설 아님 (만화·애니·외국 소설 등)",
   "source": "https://namu.wiki/w/%EB%8D%98%EC%A0%84%EC%97%90%EC%84%9C%20%EB%A7%8C%EB%82%A8%EC%9D%84%20%EC%B6%94%EA%B5%AC%ED%95%98%EB%A9%B4%20%EC%95%88%20%EB%90%98%EB%8A%94%20%EA%B1%B8%EA%B9%8C",
   "title": "던전에서 만남을 추구하면 안 되는 걸까"
+ },
+ "데드락deadlock": {
+  "added": "2026-12-11",
+  "author": "김민호_213",
+  "needs_review": true,
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/275406",
+  "title": "데드락 (DEAD LOCK)"
  },
  "데모닉": {
   "added": "2026-11-25",
@@ -3876,6 +3901,16 @@
   "reviewed": "claude-2026-11-25",
   "source": "https://namu.wiki/w/%EB%AC%B4%EB%A6%BC%EC%97%90%EC%84%9C%20%EC%B9%B4%EB%93%9C%EB%A1%9C%20%EC%82%B4%EC%95%84%EB%82%A8%EA%B8%B0",
   "title": "무림에서 카드로 살아남기"
+ },
+ "무림여학원": {
+  "added": "2026-12-11",
+  "author": "오버정우기",
+  "platform": "카카오페이지",
+  "source": "https://page.kakao.com/home/%EB%AC%B4%EB%A6%BC%EC%97%AC%ED%95%99%EC%9B%90/50957543",
+  "status": "완결",
+  "status_checked": "2026-12-11",
+  "status_source": "google-bulk",
+  "title": "무림여학원"
  },
  "무림이집착하는데릴사위가되었다": {
   "added": "2026-11-25",
@@ -6691,6 +6726,16 @@
   "status_checked": "2026-11-24",
   "status_source": "google-bulk",
   "title": "여혐 소설가의 TS 수기"
+ },
+ "역대급영지설계사": {
+  "added": "2026-12-11",
+  "author": "문백경",
+  "platform": "네이버 시리즈",
+  "source": "https://series.naver.com/novel/detail.series?productNo=4200133",
+  "status": "연재중",
+  "status_checked": "2026-12-11",
+  "status_source": "google-bulk",
+  "title": "역대급 영지 설계사"
  },
  "역시내청춘러브코메디는잘못됐다": {
   "added": "2026-11-25",
