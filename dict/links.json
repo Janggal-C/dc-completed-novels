@@ -90,11 +90,10 @@
   "miss": true
  },
  "독을마시는새": {
-  "checked": "2026-11-25",
-  "links": {
-   "novelpia": "https://novelpia.com/novel/698"
-  },
-  "via": "google"
+  "miss": true,
+  "never": true,
+  "checked": "2026-12-11",
+  "why": "이영도가 예고만 한 미출간작 — 같은 제목 노벨피아 작품은 다른 사람 글"
  },
  "동방기연담": {
   "checked": "2026-11-28",
@@ -145,11 +144,10 @@
   "miss": true
  },
  "물을마시는새": {
+  "miss": true,
+  "never": true,
   "checked": "2026-12-11",
-  "links": {
-   "novelpia": "https://novelpia.com/novel/279"
-  },
-  "via": "google"
+  "why": "이영도가 예고만 한 미출간작 — 같은 제목 노벨피아 작품은 다른 사람 글"
  },
  "미궁기담": {
   "checked": "2026-11-26",

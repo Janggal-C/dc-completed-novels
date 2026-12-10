@@ -4,7 +4,7 @@
 2) 주소가 연재처 작품 페이지 형식인지 검사 (export_dict.WORK_URL)
 3) 그 페이지를 직접 열어 제목(og:title/title)에 작품명이 들어 있는지 확인 → 맞을 때만 저장
 저장: dict/links.json {작품ID: {"links": {연재처: 주소}, "checked": 날짜} | {"miss": True, "checked": 날짜}}
-못 찾으면 14일 뒤 다시.
+못 찾으면 14일 뒤 다시. {"miss": True, "never": True, "why": ...} 는 다시 찾지 않음(미출간작에 같은 제목 남의 글이 붙던 일, 2026-12-11).
 """
 import html
 import re
@@ -77,7 +77,7 @@ def targets(limit):
         if google_link(w.get("source", "")):         # 예전 구글 링크가 형식 검사 통과
             continue
         l = links.get(wid)
-        if l and (l.get("links") or l.get("checked", "") > retry):
+        if l and (l.get("links") or l.get("never") or l.get("checked", "") > retry):  # never: 연재처 없음 확정(미출간 등)
             continue
         out.append(wid)
     try:
