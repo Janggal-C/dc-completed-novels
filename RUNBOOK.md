@@ -89,6 +89,7 @@
    - 사이트 확인: Claude 세션에서 github.io·Pages 결과물 다운로드가 네트워크로 막히면 `python -m src.aggregate && python -m src.mentions` 후 `docs/`를 로컬 http 서버로 띄워 Playwright로 캡처(배포와 같은 명령, 생성 파일은 git 무시됨)
    - **배포본 확인**: `ext-shot` 워크플로가 `scripts/site-shot.mjs`로 github.io 실제 사이트(PC 6탭 + 모바일 언급·완결)도 찍는다 → `shots` 브랜치 `site-*.png`·`site.txt`(탭별 표 줄·링크 수·페이지 오류·배포 데이터 갱신 시각). `git fetch origin shots && git show origin/shots:site.txt`로 본다 (2026-11-29). 사전을 고쳐 push했는데 2~3분 지나도 `actions/runs?head_sha=<커밋>`에 배포가 안 보이면 `pages.yml`을 dispatch로 직접 돌린 뒤 ext-shot (2026-12-08 push 배포가 안 걸렸음). `site.txt`의 report.json `updated`가 오늘 고친 시각 뒤인지 본다
    - **링크 없는 언급 상위 작품**: mentions.json 각 기간 100위 안에서 `url` 없는 작품을 찾아, Claude 웹검색을 연재처 도메인으로 좁혀(`allowed_domains: novelpia.com, novel.munpia.com, series.naver.com, page.kakao.com`) 찾고 `dict/links.json`에 `{"links": {연재처: 주소}, "via": "claude", "checked": 날짜}`로 넣는다. 도메인을 안 좁히면 연재처 주소가 잘 안 나옴(2026-11-30, 4개 해결)
+   - 구글 링크 찾기(`googleplan`)는 연재처 페이지 제목만 맞춰 보므로 **같은 제목의 남의 글**이 붙을 수 있다(2026-12-11 이영도 미출간작 물을/독을 마시는 새 → 노벨피아 남의 글). 매일 `dict/links.json` 새 `via: google` 링크를 작가·갤 예시로 보고, 틀리면 `{"miss": true, "never": true, "checked": 날짜, "why": 이유}`로 바꿔 다시 찾지 않게 한다
    - 구조를 크게 바꾸거나 비용이 늘어나는 일은 하지 않고 제안만 보고
 9. **보고** (예약 실행 채팅의 **마지막 답변**으로 씀 — 사용자는 알림을 꺼 두고 채팅을 봄, 2026-11-30. 형식은 2026-11-27 사용자 지시로 고정): 아래 칸으로 나눠 짧게. 칸마다 확인·수정한 것, 문제 없으면 "이상 없음"
    - **실행 보고**: 어젯밤 매일 실행·배포·수집 성공/실패 단계
