@@ -52,6 +52,13 @@
   },
   "via": "google"
  },
+ "게임업계정상화": {
+  "checked": "2026-12-12",
+  "links": {
+   "novelpia": "https://novelpia.com/novel/362670"
+  },
+  "via": "claude"
+ },
  "겸허견실을모토로살고있습니다": {
   "checked": "2026-12-09",
   "miss": true
@@ -70,6 +77,13 @@
    "novelpia": "https://novelpia.com/novel/16366"
   },
   "via": "google"
+ },
+ "남중남고다음은여고": {
+  "checked": "2026-12-12",
+  "links": {
+   "novelpia": "https://novelpia.com/novel/365379"
+  },
+  "via": "claude"
  },
  "내성좌가갤러리콘만보냄": {
   "checked": "2026-11-29",
@@ -281,6 +295,13 @@
  "잔불의기사": {
   "checked": "2026-11-29",
   "miss": true
+ },
+ "전생을그리는개발자": {
+  "checked": "2026-12-12",
+  "links": {
+   "munpia": "https://novel.munpia.com/447179"
+  },
+  "via": "claude"
  },
  "차원생존전략": {
   "checked": "2026-11-26",

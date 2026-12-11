@@ -76,6 +76,8 @@
  "1588샤인머스캣으로귀농왔더니신대륙": {
   "added": "2026-11-25",
   "author": "간다왼쪽",
+  "done_date": "2026-01-14",
+  "needs_review": false,
   "platform": "네이버 시리즈",
   "source": "https://ssn.so/series/227374/",
   "status": "완결",
@@ -693,6 +695,8 @@
  },
  "개척지의공용깔개": {
   "added": "2026-11-25",
+  "done_date": "2026-04-23",
+  "needs_review": false,
   "platform": "노벨피아",
   "source": "https://novelpia.com/novel/376072",
   "title": "개척지의 공용깔개"
@@ -854,6 +858,13 @@
   "status_checked": "2026-11-25",
   "status_source": "google-bulk",
   "title": "게임 속 지휘관이 되었다"
+ },
+ "게임업계정상화": {
+  "added": "2026-12-12",
+  "needs_review": false,
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/362670",
+  "title": "게임업계 정상화"
  },
  "겨울의이명": {
   "added": "2026-11-25",
@@ -1783,6 +1794,14 @@
   "status_checked": "2026-11-25",
   "status_source": "google-bulk",
   "title": "남자가 게임을 잘함"
+ },
+ "남중남고다음은여고": {
+  "added": "2026-12-12",
+  "done_date": "2026-04-09",
+  "needs_review": false,
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/365379",
+  "title": "남중남고 다음은 여고"
  },
  "남초딩헌터가되었다": {
   "added": "2026-11-25",
@@ -8001,6 +8020,13 @@
   "source": "https://novelpia.com/novel/29383",
   "title": "전생마왕의 합리적인 생존전략"
  },
+ "전생을그리는개발자": {
+  "added": "2026-12-12",
+  "needs_review": false,
+  "platform": "문피아",
+  "source": "https://novel.munpia.com/447179",
+  "title": "전생을 그리는 개발자"
+ },
  "전생자의마법수업": {
   "added": "2026-11-24",
   "author": "saya",
@@ -10271,6 +10297,8 @@
  "회귀가너무과하다": {
   "added": "2026-11-24",
   "author": "준호킴",
+  "done_date": "2026-04-18",
+  "needs_review": false,
   "platform": "노벨피아",
   "source": "https://novelpia.com/novel/178019",
   "status": "연재중",
