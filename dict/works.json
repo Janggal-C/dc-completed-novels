@@ -641,6 +641,17 @@
   "source": "https://namu.wiki/w/%EA%B0%80%EC%A6%88%20%EB%82%98%EC%9D%B4%ED%8A%B8",
   "title": "가즈 나이트"
  },
+ "가짜용사이야기": {
+  "added": "2026-12-13",
+  "author": "정훈",
+  "needs_review": true,
+  "platform": "네이버 시리즈",
+  "source": "https://series.naver.com/novel/detail.series?productNo=12298570",
+  "status": "완결",
+  "status_checked": "2026-12-13",
+  "status_source": "google-bulk",
+  "title": "가짜 용사 이야기"
+ },
  "가챠중독자의퓨전펑크생활": {
   "added": "2026-11-24",
   "author": "섦게지는꽃",
@@ -1255,6 +1266,13 @@
   "status_checked": "2026-12-10",
   "status_source": "google-bulk",
   "title": "괴이목장의 관리자가 되었다"
+ },
+ "괴이에게집착당하는중입니다": {
+  "added": "2026-12-13",
+  "needs_review": true,
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/456617",
+  "title": "괴이에게 집착 당하는 중입니다"
  },
  "괴이왕국의패왕군주": {
   "added": "2026-11-24",
@@ -4370,6 +4388,12 @@
   "status_source": "google-bulk",
   "title": "방접은 죽어서 하세요"
  },
+ "방패용사성공담": {
+  "added": "2026-12-13",
+  "platform": "네이버 시리즈",
+  "source": "https://series.naver.com/novel/detail.series?productNo=3523421",
+  "title": "방패 용사 성공담"
+ },
  "배드본블러드": {
   "added": "2026-11-24",
   "author": "백수귀족",
@@ -5719,6 +5743,12 @@
   "status_source": "google-bulk",
   "title": "아도니스"
  },
+ "아머드쓰론": {
+  "added": "2026-12-13",
+  "needs_review": true,
+  "source": "https://ssn.so/series/1236/",
+  "title": "아머드 쓰론"
+ },
  "아빠가너무강함": {
   "added": "2026-11-25",
   "author": "개벽S",
@@ -6261,6 +6291,17 @@
   "status_checked": "2026-11-25",
   "status_source": "google-bulk",
   "title": "악당은 살고 싶다"
+ },
+ "악당의경영학": {
+  "added": "2026-12-13",
+  "author": "연태량",
+  "needs_review": true,
+  "platform": "네이버 시리즈",
+  "source": "https://series.naver.com/novel/detail.series?productNo=13249914",
+  "status": "연재중",
+  "status_checked": "2026-12-13",
+  "status_source": "google-bulk",
+  "title": "악당의 경영학"
  },
  "악수를두다": {
   "added": "2026-11-24",
@@ -9570,6 +9611,15 @@
   "status_source": "google-bulk",
   "title": "판사 이한영"
  },
+ "판초우의안입을래요": {
+  "added": "2026-12-13",
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/447918",
+  "status": "연재중",
+  "status_checked": "2026-12-13",
+  "status_source": "google-bulk",
+  "title": "판초우의 안 입을래요"
+ },
  "판초우의의마법사": {
   "added": "2026-11-24",
   "author": "하드폭발",
@@ -10480,7 +10530,7 @@
   "platform": "노벨피아",
   "source": "https://novelpia.com/novel/456263",
   "status": "연재중",
-  "status_checked": "2026-11-25",
+  "status_checked": "2026-12-13",
   "status_source": "google-bulk",
   "title": "흡혈귀가 약물로 태양을 극복함"
  },
