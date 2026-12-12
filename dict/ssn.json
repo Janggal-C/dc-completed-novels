@@ -628,6 +628,19 @@
   "miss": true,
   "misses": 2
  },
+ "가짜용사이야기": {
+  "author": "정훈鄭薰",
+  "checked": "2026-12-13",
+  "id": 204450,
+  "links": {
+   "kakao": "https://page.kakao.com/content/61830536",
+   "naver": "https://series.naver.com/novel/detail.series?productNo=14286768",
+   "ridi": "https://ridibooks.com/books/5958016971"
+  },
+  "r": 3.89,
+  "rc": 9,
+  "title": "가짜 용사 이야기"
+ },
  "가챠중독자의퓨전펑크생활": {
   "author": "섦게지는꽃",
   "checked": "2026-12-09",
@@ -884,6 +897,17 @@
   "checked": "2026-12-02",
   "miss": true,
   "misses": 2
+ },
+ "게임업계정상화": {
+  "author": "자몽펀치",
+  "checked": "2026-12-13",
+  "id": 289739,
+  "links": {
+   "novelpia": "https://novelpia.com/novel/362670"
+  },
+  "r": 4.25,
+  "rc": 4,
+  "title": "게임업계 정상화"
  },
  "겨울의이명": {
   "checked": "2026-12-02",
@@ -1267,6 +1291,15 @@
    "novelpia": "https://novelpia.com/novel/462837"
   },
   "title": "괴이목장의 관리자가 되었다."
+ },
+ "괴이에게집착당하는중입니다": {
+  "author": "엘리트리미어",
+  "checked": "2026-12-13",
+  "id": 333112,
+  "links": {
+   "novelpia": "https://novelpia.com/novel/456617"
+  },
+  "title": "괴이에게 집착 당하는 중입니다"
  },
  "괴이왕국의패왕군주": {
   "author": "릿테",
@@ -1840,6 +1873,15 @@
   "r": 3.38,
   "rc": 43,
   "title": "남자가 게임을 잘함"
+ },
+ "남중남고다음은여고": {
+  "author": "LaWi",
+  "checked": "2026-12-13",
+  "id": 288832,
+  "links": {
+   "novelpia": "https://novelpia.com/novel/365379"
+  },
+  "title": "남중남고 다음은 여고"
  },
  "남초딩헌터가되었다": {
   "author": "김마모",
@@ -4205,8 +4247,7 @@
  },
  "문학소녀": {
   "author": "타케오카 미호,노무라 미즈키,최고은",
-  "checked": "2026-12-06",
-  "done": true,
+  "checked": "2026-12-13",
   "id": 50788,
   "links": {
    "ridi": "https://ridibooks.com/books/505013978"
@@ -4217,7 +4258,7 @@
  },
  "문학판의재앙여고생이되었다": {
   "author": "설관",
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "id": 288704,
   "links": {
    "novelpia": "https://novelpia.com/novel/434381"
@@ -4231,19 +4272,19 @@
  },
  "미국남부의악덕대지주가되었다": {
   "author": "폭식마왕",
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "id": 275533,
   "links": {
    "munpia": "https://www.munpia.com/novel/detail/502508",
    "naver": "https://series.naver.com/novel/detail.series?productNo=13445468"
   },
-  "r": 2.96,
-  "rc": 23,
+  "r": 2.85,
+  "rc": 24,
   "title": "미국 남부의 악덕 대지주가 되었다"
  },
  "미국시골에서올드카복원으로대박": {
   "author": "우수상",
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "id": 280733,
   "links": {
    "munpia": "https://www.munpia.com/novel/detail/525227",
@@ -4266,7 +4307,7 @@
  },
  "미국트럭커가골동품으로대박남": {
   "author": "지나83",
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "id": 277789,
   "links": {
    "munpia": "https://www.munpia.com/novel/detail/513793",
@@ -4334,7 +4375,7 @@
  },
  "미소녀외신님은애착인간이필요해요": {
   "author": "보리추수",
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "id": 288709,
   "links": {
    "novelpia": "https://novelpia.com/novel/412825"
@@ -4410,8 +4451,7 @@
  },
  "바보와시험과소환수": {
   "author": "하가 유이,이노우에 켄지,김애란",
-  "checked": "2026-12-06",
-  "done": true,
+  "checked": "2026-12-13",
   "id": 50771,
   "links": {
    "naver": "https://series.naver.com/novel/detail.nhn?productNo=1542251",
@@ -4423,8 +4463,7 @@
  },
  "바텐더는건들지말것": {
   "author": "건두부",
-  "checked": "2026-12-06",
-  "done": true,
+  "checked": "2026-12-13",
   "id": 284232,
   "links": {
    "ridi": "https://ridibooks.com/books/6245000002"
@@ -4498,8 +4537,7 @@
  },
  "반지하천재래퍼": {
   "author": "일리커피",
-  "checked": "2026-12-06",
-  "done": true,
+  "checked": "2026-12-13",
   "id": 220129,
   "links": {
    "kakao": "https://page.kakao.com/content/63142439",
@@ -4569,6 +4607,19 @@
   "r": 4.0,
   "rc": 1,
   "title": "방접은 죽어서 하세요"
+ },
+ "방패용사성공담": {
+  "author": "아네코 유사기",
+  "checked": "2026-12-13",
+  "id": 3702,
+  "links": {
+   "kakao": "https://page.kakao.com/content/48601828",
+   "naver": "https://series.naver.com/novel/detail.nhn?productNo=3523421",
+   "ridi": "https://ridibooks.com/v2/Detail?id=2036003956"
+  },
+  "r": 1.97,
+  "rc": 60,
+  "title": "방패 용사 성공담"
  },
  "배드본블러드": {
   "author": "백수귀족",
@@ -4655,7 +4706,7 @@
  },
  "베일veil": {
   "author": "에밀 슈트라우스",
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "id": 170462,
   "links": {
    "ridi": "https://ridibooks.com/books/896000445?_rdt_sid=category_books&_rdt_idx=12"
@@ -4811,7 +4862,7 @@
  },
  "북미트럭커의아포칼립스": {
   "author": "박침",
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "id": 274942,
   "links": {
    "munpia": "https://www.munpia.com/novel/detail/498741",
@@ -4863,7 +4914,7 @@
  },
  "북해빙궁의소궁주가되었다": {
   "author": "신뒤",
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "id": 329222,
   "links": {
    "naver": "https://series.naver.com/novel/detail.series?productNo=14783502"
@@ -4889,7 +4940,7 @@
  },
  "브리튼의아동애호가가되었다": {
   "author": "멧밭땃쥐",
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "id": 330567,
   "links": {
    "novelpia": "https://novelpia.com/novel/450260"
@@ -4912,7 +4963,7 @@
  },
  "블랙불릿": {
   "author": "우카이 사키,칸자키 시덴,김동욱",
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "id": 50721,
   "links": {
    "ridi": "https://ridibooks.com/books/505013207"
@@ -4946,8 +4997,7 @@
  },
  "비밀의흑마경찰": {
   "author": "신용하",
-  "checked": "2026-12-06",
-  "done": true,
+  "checked": "2026-12-13",
   "id": 271152,
   "links": {
    "kakao": "https://page.kakao.com/content/68361698",
@@ -4989,8 +5039,7 @@
  },
  "빌런의경제학": {
   "author": "드림보트",
-  "checked": "2026-12-06",
-  "done": true,
+  "checked": "2026-12-13",
   "id": 105143,
   "links": {
    "kakao": "https://page.kakao.com/content/57340150",
@@ -5009,7 +5058,7 @@
  },
  "빙과": {
   "author": "요네자와 호노부",
-  "checked": "2026-12-06",
+  "checked": "2026-12-13",
   "id": 165934,
   "links": {
    "ridi": "https://ridibooks.com/books/371001494?_rdt_sid=category_books&_rdt_idx=15"
@@ -5020,8 +5069,7 @@
  },
  "빙궁전설": {
   "author": "인향",
-  "checked": "2026-12-06",
-  "done": true,
+  "checked": "2026-12-13",
   "id": 101955,
   "links": {
    "kakao": "https://page.kakao.com/content/55960109",
@@ -8477,6 +8525,18 @@
   "miss": true,
   "misses": 2
  },
+ "전생을그리는개발자": {
+  "author": "글리세롤",
+  "checked": "2026-12-13",
+  "id": 258881,
+  "links": {
+   "munpia": "https://novel.munpia.com/447179",
+   "naver": "https://series.naver.com/novel/detail.series?productNo=12290495"
+  },
+  "r": 4.33,
+  "rc": 6,
+  "title": "전생을 그리는 개발자"
+ },
  "전생자의마법수업": {
   "author": "saya",
   "checked": "2026-12-11",
@@ -10097,6 +10157,10 @@
   "r": 3.1,
   "rc": 36,
   "title": "판사 이한영"
+ },
+ "판초우의안입을래요": {
+  "checked": "2026-12-13",
+  "miss": true
  },
  "판초우의의마법사": {
   "author": "하드폭발",
