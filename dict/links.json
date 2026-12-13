@@ -38,6 +38,13 @@
   },
   "via": "google"
  },
+ "강간범과피해자가결혼함": {
+  "checked": "2026-12-14",
+  "links": {
+   "novelpia": "https://novelpia.com/novel/455614"
+  },
+  "via": "claude"
+ },
  "게임속재해병이야기": {
   "checked": "2026-11-30",
   "links": {
@@ -174,6 +181,13 @@
   "checked": "2026-11-26",
   "miss": true
  },
+ "본관은입국심사관입니다": {
+  "checked": "2026-12-13",
+  "links": {
+   "novelpia": "https://novelpia.com/novel/347837"
+  },
+  "via": "claude"
+ },
  "서큐버스퀸마왕님의특명이다": {
   "checked": "2026-12-11",
   "miss": true
@@ -184,6 +198,13 @@
    "novelpia": "https://novelpia.com/novel/363891"
   },
   "via": "google"
+ },
+ "선협속거미는복수를꿈꾼다": {
+  "checked": "2026-12-13",
+  "links": {
+   "novelpia": "https://novelpia.com/novel/363802"
+  },
+  "via": "claude"
  },
  "성애교단의씨받이성녀가되었다": {
   "checked": "2026-11-26",
@@ -360,19 +381,5 @@
    "munpia": "https://novel.munpia.com/346981"
   },
   "via": "claude"
- },
- "선협속거미는복수를꿈꾼다": {
-  "links": {
-   "novelpia": "https://novelpia.com/novel/363802"
-  },
-  "via": "claude",
-  "checked": "2026-12-13"
- },
- "본관은입국심사관입니다": {
-  "links": {
-   "novelpia": "https://novelpia.com/novel/347837"
-  },
-  "via": "claude",
-  "checked": "2026-12-13"
  }
 }

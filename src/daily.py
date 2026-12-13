@@ -47,6 +47,10 @@ def s_complete():
 def s_ranking():
     from . import ranking_fetch
     ranking_fetch.run()
+    # 차단(403)·제목 없음도 '성공'으로 찍혀 12-12부터 사흘 놓쳤음 → 실패로 남겨 매일 점검이 보게 한다
+    res = json.loads((DATA / "ranking_titles.json").read_text(encoding="utf-8"))
+    if res.get("stage") not in (None, "ok"):
+        raise RuntimeError(f"순위 수집 안 됨: {res.get('stage')} (응답 {res.get('status')})")
 
 
 @step("새 단어")
