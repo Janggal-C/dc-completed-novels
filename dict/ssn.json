@@ -240,14 +240,14 @@
  },
  "7회차용사의스트리밍": {
   "author": "멍멍킴",
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "id": 265135,
   "links": {
    "munpia": "https://www.munpia.com/novel/detail/466794",
    "naver": "https://series.naver.com/novel/detail.series?productNo=12996647"
   },
-  "r": 3.07,
-  "rc": 14,
+  "r": 3.09,
+  "rc": 16,
   "title": "7회차 용사의 스트리밍"
  },
  "86에이티식스": {
@@ -4340,6 +4340,10 @@
   },
   "title": "미궁도시의 플레시골렘"
  },
+ "미궁의들개들": {
+  "checked": "2026-12-14",
+  "miss": true
+ },
  "미궁탐험101": {
   "author": "김두릅",
   "checked": "2026-12-10",
@@ -4806,6 +4810,17 @@
   "rc": 175,
   "title": "보스 몹답게 행동하세요, 스왈로우 씨"
  },
+ "본관은입국심사관입니다": {
+  "author": "초록쥐",
+  "checked": "2026-12-14",
+  "id": 289451,
+  "links": {
+   "novelpia": "https://novelpia.com/novel/347837"
+  },
+  "r": 2.0,
+  "rc": 1,
+  "title": "본관은 입국심사관입니다!"
+ },
  "봇치더락결속밴드헤이터로살겠다": {
   "checked": "2026-12-03",
   "miss": true,
@@ -5179,6 +5194,10 @@
   "rc": 465,
   "title": "사신"
  },
+ "사이버펑크게임속서브히로인이되었다": {
+  "checked": "2026-12-14",
+  "miss": true
+ },
  "사이버펑크게임속성녀가되었다": {
   "author": "밤별구름",
   "checked": "2026-12-10",
@@ -5353,6 +5372,10 @@
    "munpia": "https://www.munpia.com/novel/detail/596283"
   },
   "title": "선협 농사가 쉽다"
+ },
+ "선협속거미는복수를꿈꾼다": {
+  "checked": "2026-12-14",
+  "miss": true
  },
  "선협식수련에드래곤하트를더하면": {
   "author": "오늘오후에",
@@ -8345,7 +8368,7 @@
  },
  "재혼황후": {
   "author": "알파타르트",
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "id": 4567,
   "links": {
    "naver": "https://series.naver.com/novel/detail.series?productNo=3713078"
@@ -8977,7 +9000,7 @@
  },
  "주식으로돈벌어써": {
   "author": "딘킨슨",
-  "checked": "2026-12-07",
+  "checked": "2026-12-14",
   "id": 332954,
   "links": {
    "novelpia": "https://novelpia.com/novel/464035"
@@ -10902,6 +10925,17 @@
    "novelpia": "https://novelpia.com/novel/385635"
   },
   "title": "황제폐하가 웹소설 작가임을 숨김"
+ },
+ "황혼의들개들": {
+  "author": "거같이먹읍시다",
+  "checked": "2026-12-14",
+  "id": 7,
+  "links": {
+   "munpia": "https://novel.munpia.com/59955"
+  },
+  "r": 3.46,
+  "rc": 27,
+  "title": "황혼의 들개들"
  },
  "회귀가너무과하다": {
   "author": "준호킴",
