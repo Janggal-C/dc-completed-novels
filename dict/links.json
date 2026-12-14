@@ -107,7 +107,7 @@
   "via": "claude"
  },
  "다크판타지속첩보요원": {
-  "checked": "2026-11-26",
+  "checked": "2026-12-15",
   "miss": true
  },
  "독을마시는새": {
@@ -161,7 +161,7 @@
   "miss": true
  },
  "묵향다크레이디": {
-  "checked": "2026-12-01",
+  "checked": "2026-12-15",
   "miss": true
  },
  "물을마시는새": {
@@ -176,6 +176,10 @@
    "novelpia": "https://novelpia.com/novel/16378"
   },
   "via": "google"
+ },
+ "미궁의들개들": {
+  "checked": "2026-12-15",
+  "miss": true
  },
  "미소녀동물원": {
   "checked": "2026-11-26",
@@ -370,6 +374,13 @@
  "하오문전": {
   "checked": "2026-12-11",
   "miss": true
+ },
+ "한남충은살아남고싶다": {
+  "checked": "2026-12-15",
+  "links": {
+   "novelpia": "https://novelpia.com/novel/280215"
+  },
+  "via": "google"
  },
  "할케기니아씰브레이커": {
   "checked": "2026-12-10",
