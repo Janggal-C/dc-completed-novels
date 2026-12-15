@@ -91,9 +91,13 @@ def main(only=None):
         if only and name not in only:
             continue
         t0 = time.time()
+        from . import ai
+        nfatal = len(ai.FATAL)
         print(f"\n===== {name} =====", flush=True)
         try:
             fn()
+            if len(ai.FATAL) > nfatal:    # AI 한도·인증 오류로 그 단계의 AI 작업이 멈춤 → 실패로 남김
+                raise RuntimeError(f"AI 멈춤: {ai.FATAL[-1]}")
             log["steps"][name] = {"ok": True, "sec": round(time.time() - t0)}
         except Exception as e:
             traceback.print_exc()

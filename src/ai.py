@@ -10,6 +10,10 @@ import subprocess
 from .rules import classify, extract_work
 
 
+# 한도·인증처럼 멈춰야 하는 오류 기록 — 매일 실행이 이 단계를 '실패'로 남기게 (2026-12-16: 토큰 폐기로
+# 완결 판정·새 단어 분류가 0건이었는데 daily_log엔 '성공'으로 찍혔음)
+FATAL = []
+
 USAGE = {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0, "cost_usd": 0.0}
 
 
@@ -24,6 +28,15 @@ class AIError(Exception):
 
 
 def _call(prompt, model, allow_search=False, max_turns=3, timeout=600, tools="WebSearch"):
+    try:
+        return _call_raw(prompt, model, allow_search, max_turns, timeout, tools)
+    except AIError as e:
+        if e.fatal:
+            FATAL.append(str(e)[:200])
+        raise
+
+
+def _call_raw(prompt, model, allow_search, max_turns, timeout, tools):
     cmd = ["claude", "-p", "--output-format", "json", "--model", model,
            "--max-turns", str(max_turns)]
     if allow_search:
