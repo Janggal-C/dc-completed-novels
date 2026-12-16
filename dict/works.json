@@ -771,8 +771,9 @@
  "건법쓰는퇴마사가되었다": {
   "added": "2026-12-16",
   "author": "종착역",
-  "needs_review": true,
+  "needs_review": false,
   "platform": "노벨피아",
+  "reviewed": "ai-2026-12-16",
   "source": "https://novelpia.com/novel/459154",
   "status": "연재중",
   "status_checked": "2026-12-16",
