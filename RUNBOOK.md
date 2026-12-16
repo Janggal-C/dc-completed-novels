@@ -67,7 +67,7 @@
 ## Claude 매일 점검 체크리스트
 1. **실행 결과**: `gh run list` 로 지난 24시간 daily·pages·fullcrawl 결과. 실패면 로그 보고 원인 수정
    `data/daily_log.jsonl` 마지막 줄에서 실패 단계·시간 확인
-   - 'AI 멈춤' 실패 = Actions의 AI(`claude -p`, Secret `CLAUDE_CODE_OAUTH_TOKEN`)가 한도·인증 오류로 멈춤(2026-12-16부터 실패로 기록 — 그 전엔 '성공'으로 찍혔음). 'OAuth token revoked'면 사람이 토큰을 새로 만들어(`claude setup-token`) Secret을 바꿔야 한다. 그동안 남은 완결 글 판정은 매일 점검 세션이 직접 판정해 `data/ai`·`data/review_ai`에 넣는다(형식은 `src/backfill.py` judge·review, 12-16에 34건). 못 한 일(새 단어 분류 등)은 토큰이 돌아오면 다음 실행이 이어서 한다
+   - 'AI 멈춤' 실패 = Actions의 AI(`claude -p`, Secret `CLAUDE_CODE_OAUTH_TOKEN`)가 한도·인증 오류로 멈춤(2026-12-16부터 실패로 기록 — 그 전엔 '성공'으로 찍혔음). 'OAuth token revoked'·'401 Invalid bearer token'이면 토큰 교체: **채팅**에서 `tmux -L tok new-session -d` 안에 `claude setup-token`(HOME은 빈 임시 폴더)을 띄우고 화면의 로그인 링크(OSC 8 링크 — `capture-pane -e`로 뽑음)를 사용자에게 줌 → 사용자가 돌려준 코드를 `send-keys`로 넣으면 1년 토큰이 나옴 → 사용자가 Secret 페이지(`settings/secrets/actions/CLAUDE_CODE_OAUTH_TOKEN`)에 붙여 넣음(이 세션의 GitHub 연결로는 Secret 쓰기가 403). 대기 창은 답변이 끝나면 닫힐 수 있어 `setsid nohup tmux -L tok …`로 띄운다. 넣은 값은 `tokcheck.yml`(길이·접두·해시만 출력)로 확인 → `aitest.yml`로 실제 호출 확인 (2026-12-16, 처음엔 다른 값 92자가 들어갔었음). 토큰이 돌아오기 전에는 점검 세션이 `python -m scripts.ai_local`(이 세션의 Claude로 완결 판정·새 단어·보관된 검색 결과 정리·AI 검수·신고)을 돌리고 커밋한다. 밤 실행은 AI가 멈추면 검색 결과만 `dict/search_raw.json`에 보관(30일)
    - '순위' 실패 = `data/ranking_titles.json` stage가 ok가 아님(2026-12-12부터 403 차단 — 12-14부터 실패로 기록). 재시도·UA 바꾸기 같은 우회는 하지 않는다. 보조 자료라 집계·사이트엔 영향 없음
 2. **수집 공백**: 마지막 수집 제목 시각이 6시간 넘게 멈췄는지, 하루 제목 수가 평소(약 4~6천)보다 크게 적은지
 3. **새 줄임말 표본 검사**: `dict/alias_dates.json` 의 최근 1일 추가분 중 최대 20개를 갤 예시와 함께 직접 확인.
