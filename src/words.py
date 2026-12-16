@@ -60,7 +60,12 @@ def run(limit=None):
 
     budget = google.web_left(cfg)
     if not budget:
-        print("오늘 검색 한도 없음 → 검색 건너뜀"); return
+        # 검색 키가 없는 곳(매일 점검 세션)·한도 소진: 결과가 보관된 단어만 AI로 정리
+        items = [(w, v) for w, v in items if google.cached(f"{w} 웹소설") is not None]
+        budget = len(items)
+        if not budget:
+            print("오늘 검색 한도 없음 → 검색 건너뜀"); return
+        print(f"검색 키·한도 없음 → 보관된 결과로만 {budget}개 정리", flush=True)
     if limit:
         budget = min(budget, limit)
     items = items[:budget]
@@ -76,12 +81,12 @@ def run(limit=None):
             except Exception as e:
                 print(f"  검색 실패 {word}: {e}", file=sys.stderr)
                 q.append((word, v.get("ex", []), []))
+        if ai.FATAL:     # AI가 멈춤 → 검색 결과만 보관해 두고(google.RAW) 정리는 매일 점검 세션이 이어서
+            continue
         try:
             res = ai.extract_from_results(q, model)
         except ai.AIError as e:
             print(f"⚠️ AI 오류: {e}", file=sys.stderr)
-            if e.fatal:
-                break
             continue
         for word, v in batch:
             r = res.get(word) or {}

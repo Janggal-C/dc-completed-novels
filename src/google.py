@@ -101,11 +101,41 @@ def web_left(cfg):
     return n
 
 
+# 검색 결과 원본 보관 (30일): Actions AI가 멈춰 검색만 되고 AI 정리가 실패해도 검색 횟수를 다시 쓰지 않고,
+# 매일 점검 세션(scripts/ai_local.py — 키 없이)이 보관된 결과로 정리를 이어간다 (2026-12-16 토큰 폐기)
+RAW = DICT / "search_raw.json"
+RAW_DAYS = 30
+
+
+def cached(query):
+    from datetime import timedelta
+    v = read_json(RAW, {}).get(query)
+    if v and v.get("date", "") >= str((now_kst() - timedelta(days=RAW_DAYS)).date()):
+        return v["res"]
+    return None
+
+
+def _keep(query, res):
+    from datetime import timedelta
+    raw = read_json(RAW, {})
+    cut = str((now_kst() - timedelta(days=RAW_DAYS)).date())
+    raw = {k: v for k, v in raw.items() if v.get("date", "") >= cut}
+    raw[query] = {"date": str(now_kst().date()), "res": res}
+    write_json(RAW, raw)
+
+
 def web_search(query, cfg):
-    """Serper 무료분이 남았으면 Serper, 아니면 SerpApi(하루 한도 안에서). 둘 다 없으면 RuntimeError"""
+    """보관된 결과가 있으면 그것, 아니면 Serper 무료분 → SerpApi(하루 한도 안에서). 다 없으면 RuntimeError"""
+    res = cached(query)
+    if res is not None:
+        return res
     if serper_available() and serper_remaining(cfg["bulk"]["total_limit"]) > 0:
-        return serper_search(query)
-    jc = cfg["judge"]
-    if available() and remaining(jc.get("google_monthly_limit", 240), jc.get("google_daily_limit", 30)) > 0:
-        return search(query)
-    raise RuntimeError("오늘 검색 한도 소진")
+        res = serper_search(query)
+    else:
+        jc = cfg["judge"]
+        if available() and remaining(jc.get("google_monthly_limit", 240), jc.get("google_daily_limit", 30)) > 0:
+            res = search(query)
+        else:
+            raise RuntimeError("오늘 검색 한도 소진")
+    _keep(query, res)
+    return res
