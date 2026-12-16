@@ -959,7 +959,7 @@
  },
  "경성의헌터아카데미": {
   "author": "전자강시",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 289768,
   "links": {
    "novelpia": "https://novelpia.com/novel/28295"
@@ -973,7 +973,7 @@
  },
  "경제왕연산군": {
   "author": "라구.B.P",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 237928,
   "links": {
    "munpia": "https://novel.munpia.com/414764",
@@ -995,7 +995,7 @@
  },
  "고독한에이스": {
   "author": "황금왼팔",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 204176,
   "links": {
    "kakao": "https://page.kakao.com/content/62186977",
@@ -1006,7 +1006,7 @@
  },
  "고려신대륙에떨어지다": {
   "author": "마늘맛스낵",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 100911,
   "links": {
    "joara": "https://www.joara.com/book/1698600",
@@ -1015,21 +1015,23 @@
    "naver": "https://series.naver.com/novel/detail.nhn?productNo=5812944"
   },
   "r": 3.97,
-  "rc": 307,
+  "rc": 308,
   "title": "고려, 신대륙에 떨어지다"
  },
  "고아가예언을잘함": {
   "author": "말물말물",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 288570,
   "links": {
    "novelpia": "https://novelpia.com/novel/430289"
   },
+  "r": 4.0,
+  "rc": 1,
   "title": "고아가 예언을 잘함"
  },
  "고아가음악을너무잘함": {
   "author": "슼라이튼",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 288593,
   "links": {
    "novelpia": "https://novelpia.com/novel/411152"
@@ -1047,7 +1049,7 @@
  },
  "골짜기의백합": {
   "author": "수잔 네이피어",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 24564,
   "links": {
    "naver": "https://series.naver.com/novel/detail.nhn?productNo=64342",
@@ -1057,7 +1059,7 @@
  },
  "곰인형이계속진화함": {
   "author": "추르",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 289824,
   "links": {
    "novelpia": "https://novelpia.com/novel/354088"
@@ -1068,7 +1070,7 @@
  },
  "공략해주지않는다면멸망멸망멸망멸망멸망멸망멸망이야": {
   "author": "KI리에",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 289114,
   "links": {
    "novelpia": "https://novelpia.com/novel/412543"
@@ -1077,9 +1079,10 @@
  },
  "공룡조선": {
   "author": "인간9호",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 319589,
   "links": {
+   "joara": "https://www.joara.com/book/1898765",
    "kakao": "https://page.kakao.com/content/71090032",
    "munpia": "https://www.munpia.com/novel/detail/567392"
   },
@@ -1087,7 +1090,7 @@
  },
  "공물바치고대마법사": {
   "author": "낭선",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 224025,
   "links": {
    "kakao": "https://page.kakao.com/content/65738873",
@@ -1105,7 +1108,7 @@
  },
  "공주는죽어서키운다": {
   "author": "구팽이",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 4688,
   "links": {
    "kakao": "https://page.kakao.com/content/61479225",
@@ -1118,7 +1121,7 @@
  },
  "공포쯔꾸르생존기": {
   "author": "파급효과",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 205497,
   "links": {
    "kakao": "https://page.kakao.com/content/64047808",
@@ -1142,18 +1145,18 @@
  },
  "괴담동아리": {
   "author": "오직재미",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 95769,
   "links": {
    "kakao": "https://page.kakao.com/content/54701995"
   },
   "r": 4.08,
-  "rc": 1000,
+  "rc": 1001,
   "title": "괴담 동아리"
  },
  "괴담물의오브젝트헤드가되었다": {
   "author": "믈봐",
-  "checked": "2026-12-10",
+  "checked": "2026-12-17",
   "id": 289710,
   "links": {
    "novelpia": "https://novelpia.com/novel/413851"
@@ -1955,9 +1958,9 @@
   "misses": 3
  },
  "내가바로그아가성녀지요": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "내가연인이될수있을리없잖아무리무리무리가아니었다": {
   "author": "미카미 테렌",
@@ -3412,9 +3415,9 @@
   "title": "마법소녀 단톡방에 초대되었다"
  },
  "마법소녀물신전사가되었다": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "마법소녀아저씨": {
   "author": "냥둘러치기",
@@ -3974,9 +3977,9 @@
   "title": "목숨 무한 주술사는 저승이 쉽다"
  },
  "몰락기사의뢰시작했습니다": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "몰락민족의천재기사": {
   "author": "수박복숭아",
@@ -4255,9 +4258,9 @@
   "title": "묵향"
  },
  "묵향다크레이디": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "문담피갸루는무적이라고": {
   "author": "izumi",
@@ -4289,9 +4292,9 @@
   "title": "문학판의 재앙 여고생이 되었다"
  },
  "물을마시는새": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "미국남부의악덕대지주가되었다": {
   "author": "폭식마왕",
@@ -5968,9 +5971,9 @@
   "title": "심야십담"
  },
  "심역밑영웅은없다": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "심판의군주": {
   "author": "오늘도요",
@@ -6246,9 +6249,9 @@
   "title": "아카데미에서 살아남기."
  },
  "아카데미에서야설을주웠다": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "아카데미에서에고소드를주웠다": {
   "checked": "2026-12-06",
@@ -6348,9 +6351,9 @@
   "misses": 3
  },
  "아카데미최강의매점아저씨": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "아카데미최약체는마족한정먼치킨이되었다": {
   "author": "치킨소년",
@@ -6448,9 +6451,9 @@
   "title": "아카데미 흑막의 딸이 되었다"
  },
  "아카데미히로인들의구원자가되었다": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "아카데미히로인오른쪽대각선뒷자리": {
   "author": "사리망",
@@ -6524,9 +6527,9 @@
   "title": "아포칼립스 시스템으로 착각당했다"
  },
  "아포칼립스에서사이코패스로살아남기": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "아포칼립스에집을숨김": {
   "author": "로드워리어",
@@ -6587,9 +6590,9 @@
   "title": "아포칼립스의 유일한 건물주"
  },
  "아포칼립스치트모드": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "아포칼립스휴게소키우기": {
   "author": "흙색",
@@ -8291,9 +8294,9 @@
   "title": "자학 방송 아니에요"
  },
  "자해하는미친븝미": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "잔불의기사": {
   "checked": "2026-12-05",
@@ -9817,9 +9820,9 @@
   "misses": 2
  },
  "퀘스트슈퍼리어": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "퀸에스": {
   "checked": "2026-12-04",
@@ -10071,9 +10074,9 @@
   "title": "퇴물 무당에게 외신이 들렸다"
  },
  "퇴사후퇴마뉴비가주술로날먹함": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "퇴역병찬미가": {
   "author": "어진용",
@@ -10928,9 +10931,9 @@
   "title": "환생표사"
  },
  "활자들사이에서살아남기": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-17",
   "miss": true,
-  "misses": 2
+  "misses": 3
  },
  "황금사과": {
   "author": "야마찬",
