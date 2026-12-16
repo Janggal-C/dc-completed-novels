@@ -1,0 +1,16 @@
+name: 토큰 확인
+# Secret 값은 출력하지 않고 길이·앞뒤 공백·해시 앞 8자리만 본다 (2026-12-16 토큰 교체 확인용)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      T: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - run: |
+          echo "길이 ${#T}"
+          python3 -c "import os;t=os.environ['T'];print('앞뒤공백',repr(t[:0]+('Y' if t!=t.strip() else 'N')),'접두', t[:13]=='sk-ant-oat01-','해시',__import__('hashlib').sha256(t.strip().encode()).hexdigest()[:8])"
