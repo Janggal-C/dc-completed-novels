@@ -60,6 +60,19 @@ def _samples(keys, n=8):
     return out
 
 
+KEEP_MIN = 0.75   # 예시 8개면 6개 이상 (정확히 90%를 요구하면 AI 셈 오차 하나로 지워질 수 있어 조금 낮춤)
+
+
+def _ratio(n):
+    """'7/8' → 0.875. 형식이 안 맞으면 1.0 (판정을 바꾸지 않음)"""
+    try:
+        a, b = str(n).split("/")
+        a, b = int(a), int(b)
+        return a / b if b > 0 else 1.0
+    except (ValueError, TypeError):
+        return 1.0
+
+
 JOSA = set("은는이가을를에의도인과와로")  # 이름 끝에 붙은 조사 (기계공주에·기계공주인 같은 꼴, 2026-12-01)
 
 
@@ -84,7 +97,8 @@ AUDIT_PROMPT = """너는 웹소설 갤러리 줄임말 사전의 최종 검수�
 - keep: 예시 대부분이 그 작품 얘기이고 규칙에도 맞음
 - remove: 일반어·다른 뜻·다른 작품·등장인물 등 규칙 위반
 - unsure: 예시가 너무 적거나 판단 불가
-JSON 배열만 출력: [{"a": "이름 그대로", "v": "keep|remove|unsure", "why": "짧은 이유"}]
+- 판정 전에 예시 중 그 작품 얘기인 제목 수를 센다. 일반 뜻(실제 나라·역사·지명, 장르 말 등)·다른 작품 얘기는 세지 않는다.
+JSON 배열만 출력: [{"a": "이름 그대로", "v": "keep|remove|unsure", "n": "그 작품 얘기인 예시 수/전체 예시 수 (예: 7/8)", "why": "짧은 이유"}]
 
 """
 
@@ -137,9 +151,9 @@ def audit(days=2, batch=25):
         wid = aliases.get(k, "")
         if len(k) >= 2 and wid.startswith(k + "의"):
             # 2026-12-08: 남만야수궁(무협 문파)·북부대공녀(로판 클리셰·다른 작품)·몰락기사(다른 작품)를 keep 했었음
-            h += (f"  (주의: 정식 제목에서 '의' 앞 낱말 '{k}' 그대로 → 그 낱말이 문파·지명·신분·직업 같은 일반 명사나 "
+            h += (f"  (주의: 정식 제목에서 '의' 앞 낱말 '{k}' 그대로 → 그 낱말이 문파·지명·실제 나라·역사·신분·직업 같은 일반 명사나 "
                   "다른 작품 제목 앞부분으로도 쓰이면 remove. 예시 대부분이 이 작품(화수·등장인물·작가가 맞음) 얘기일 때만 keep. "
-                  "예: 남만야수궁 ← 남만야수궁의 천재 수의사, 북부대공녀 ← 북부대공녀의 소꿉친구가 되었다)\n")
+                  "예: 남만야수궁 ← 남만야수궁의 천재 수의사, 북부대공녀 ← 북부대공녀의 소꿉친구가 되었다, 러시아제국 ← 러시아 제국의 조선인 대원수)\n")
         elif len(k) >= 3 and wid != k and wid.startswith(k):
             # 2026-12-15: 무공둔재(← 무공둔재가 너무 강함)를 '작품명 그대로라 줄임말 아님'·'섞일 소지'로 지웠음 — 갤 15개 모두 그 작품
             h += (f"  (참고: 정식 제목 앞부분 '{k}'를 그대로 쓴 꼴 → 이것도 정상 줄임말이다. '작품명 그대로'라는 이유나 "
@@ -171,13 +185,18 @@ def audit(days=2, batch=25):
             if r.get("v") == "remove":
                 _remove(aliases, works, k, removed, r.get("why", ""))
                 checked[k] = "remove"
+            elif r.get("v") == "keep" and _ratio(r.get("n")) < KEEP_MIN:
+                # 2026-12-18: 러시아제국(← 러시아 제국의 조선인 대원수)을 예시가 모두 실제 러시아 제국 얘기인데 keep 했음
+                # → AI가 직접 센 비율이 기준 아래면 keep을 받지 않고 지운다 (사전 규칙: 약 90% 이상이 그 작품이어야 유지)
+                _remove(aliases, works, k, removed, f"AI 셈 {r.get('n')} — 그 작품 얘기 비율이 기준 미달 ({r.get('why', '')})")
+                checked[k] = "remove"
             elif r.get("v") == "keep":
                 checked[k] = "keep"
                 w = works.get(aliases[k])
                 if w and w.get("needs_review"):
                     w["needs_review"] = False
                     w["reviewed"] = "ai-" + now_kst().strftime("%Y-%m-%d")
-                _log("keep", alias=k, work=aliases[k])
+                _log("keep", alias=k, work=aliases[k], n=r.get("n"), why=(r.get("why") or "")[:100])
     # 이름이 하나도 안 남은 '확인 필요' 작품 정리
     # 정식 제목 자신(키 == 작품 id)만 남은 것도 '이름 없음'으로 본다 — 잘못 들어온 단어가 지워지면
     # 그 단어로 생긴 작품이 정식 제목 이름 하나로 남아 사전·확장에 '확인 필요'로 떠 있었음 (2026-12-06: 더 판타즈마)
