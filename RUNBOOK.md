@@ -11,7 +11,7 @@
 | 끝난 직후 | 보고서·언급·확장 사전 생성 + 사이트 배포 | `.github/workflows/pages.yml` |
 | 04:41 | **Claude 예약 점검** (이 문서) | Claude 예약 작업 "장르소설갤 매일 점검" |
 
-`src/daily.py` 단계: 수집 → 완결 판정(규칙+haiku, 엇갈리면 sonnet) → 순위(노벨피아 24시간 top100 제목 누적, `data/ranking_history.json`) → 새 단어(작성자 10명·3일 이상, haiku 분류) →
+`src/daily.py` 단계: 수집 → 완결 판정(규칙+haiku, 엇갈리면 sonnet) → 새 단어(작성자 10명·3일 이상, haiku 분류) →
 구글 검색(Serper 남은 무료분 → SerpApi 하루 30회, 새 작품 단어·연재처 링크 중 최근 언급 많은 순, 링크는 주소 형식+페이지 제목 확인) → AI 검수(중구난방 검사 + sonnet) → 오류 신고(sonnet 판단·자동 반영) → 소설넷(40분, 못 찾으면 제목 변형(괄호·태그 제거, "현 제목:")으로 한 번 더 검색, 평점 갱신: 완결 후 60일 지나고 평가 100개 이상이면 30일, 그 밖 7일. 못 찾은 작품 재검색은 못 찾은 횟수 `misses`에 따라 7→14→30일 — 2026-12-07: 11-28 전 miss 336개를 7일 뒤 다시 찾았는데 0개 찾음).
 단계별 성공/실패·시간: `data/daily_log.jsonl`. AI 검수·신고 처리 기록: `data/autoreview_log.jsonl`.
 
@@ -68,7 +68,7 @@
 1. **실행 결과**: `gh run list` 로 지난 24시간 daily·pages·fullcrawl 결과. 실패면 로그 보고 원인 수정
    `data/daily_log.jsonl` 마지막 줄에서 실패 단계·시간 확인
    - 'AI 멈춤' 실패 = Actions의 AI(`claude -p`, Secret `CLAUDE_CODE_OAUTH_TOKEN`)가 한도·인증 오류로 멈춤(2026-12-16부터 실패로 기록 — 그 전엔 '성공'으로 찍혔음). 'OAuth token revoked'·'401 Invalid bearer token'이면 토큰 교체: **채팅**에서 `tmux -L tok new-session -d` 안에 `claude setup-token`(HOME은 빈 임시 폴더)을 띄우고 화면의 로그인 링크(OSC 8 링크 — `capture-pane -e`로 뽑음)를 사용자에게 줌 → 사용자가 돌려준 코드를 `send-keys`로 넣으면 1년 토큰이 나옴 → 사용자가 Secret 페이지(`settings/secrets/actions/CLAUDE_CODE_OAUTH_TOKEN`)에 붙여 넣음(이 세션의 GitHub 연결로는 Secret 쓰기가 403). 대기 창은 답변이 끝나면 닫힐 수 있어 `setsid nohup tmux -L tok …`로 띄운다. 넣은 값은 `tokcheck.yml`(길이·접두·해시만 출력)로 확인 → `aitest.yml`로 실제 호출 확인 (2026-12-16, 처음엔 다른 값 92자가 들어갔었음). 토큰이 돌아오기 전에는 점검 세션이 `python -m scripts.ai_local`(이 세션의 Claude로 완결 판정·새 단어·보관된 검색 결과 정리·AI 검수·신고)을 돌리고 커밋한다. 밤 실행은 AI가 멈추면 검색 결과만 `dict/search_raw.json`에 보관(30일)
-   - '순위' 실패 = `data/ranking_titles.json` stage가 ok가 아님(2026-12-12부터 403 차단 — 12-14부터 실패로 기록). 재시도·UA 바꾸기 같은 우회는 하지 않는다. 보조 자료라 집계·사이트엔 영향 없음
+   - '순위' 단계는 2026-12-18에 뺐다: 노벨피아 robots.txt가 `User-agent: *` 전체 `Disallow: /`(검색엔진만 허용)라 우리 수집기는 허용 대상이 아님(12-12부터 403). 다시 넣거나 우회하지 않는다. 11-25~12-11 누적 `data/ranking_history.json`은 보관해 새 단어 후보·충돌 확인에 계속 씀
 2. **수집 공백**: 마지막 수집 제목 시각이 6시간 넘게 멈췄는지, 하루 제목 수가 평소(약 4~6천)보다 크게 적은지
 3. **새 줄임말 표본 검사**: `dict/alias_dates.json` 의 최근 1일 추가분 중 최대 20개를 갤 예시와 함께 직접 확인.
    규칙 위반이면 제거(`python -m src.manual "이름 = 제거"`), 잘못 연결이면 바로잡기(`이름 = 정식 제목`)
