@@ -102,5 +102,37 @@ def cooccur(keys, aliases=None, titles=None):
     return out
 
 
+def cooccur_other(keys, aliases=None, titles=None):
+    """이름들 → {이름: {"n": 잡힌 제목 수, "co": 다른 작품 이름과 같이 쓰인 비율, "top": 가장 많이 같이 쓰인 다른 작품 id}}
+    2026-12-19: 흡혈귀사냥꾼(← 흡혈귀 사냥꾼은 오늘도…)이 갤에선 거의 '김괴라리 흡혈귀 사냥꾼 모임'(다른 작품 속 용어)이었는데
+    AI 검수가 8/8 keep 했음 → 다른 작품 이름이 자주 같이 붙으면 그 작품의 등장인물·용어 의심으로 알린다"""
+    from .matcher import Matcher
+    aliases = aliases if aliases is not None else read_json(ALIASES, {})
+    keys = [k for k in keys if k in aliases]
+    if not keys:
+        return {}
+    m = Matcher(aliases)
+    hits, co, tops = Counter(), Counter(), defaultdict(Counter)
+    rows = titles.values() if titles is not None else load_titles().values()
+    for r in rows:
+        nk = norm_key(r["title"])
+        ks = [k for k in keys if k in nk]
+        if not ks:
+            continue
+        found = m.find(r["title"])
+        for k in ks:
+            wid = aliases[k]
+            if found.get(wid) != k:
+                continue
+            hits[k] += 1
+            others = [w for w in found if w != wid]
+            if others:
+                co[k] += 1
+                tops[k].update(others)
+    return {k: {"n": hits[k], "co": round(co[k] / hits[k], 2),
+                "top": tops[k].most_common(1)[0][0] if tops[k] else ""}
+            for k in keys if hits[k]}
+
+
 if __name__ == "__main__":
     run()

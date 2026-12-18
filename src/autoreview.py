@@ -130,9 +130,17 @@ def audit(days=2, batch=25):
     ex = _samples(todo)
     from .spread import cooccur
     co = cooccur(todo, aliases)
+    from .spread import cooccur_other
+    cox = cooccur_other(todo, aliases)
 
     def hint(k):
         h = ""
+        x = cox.get(k)
+        if x and x["n"] >= 5 and x["co"] >= 0.4:
+            # 2026-12-19: 흡혈귀사냥꾼(김괴라리 속 조직)·5테라폰(판초 속 세계)·티르(전1시 인물)를 keep 했었음
+            other = works.get(x["top"], {}).get("title", x["top"])
+            h += (f"  (주의: 갤 제목의 {int(x['co'] * 100)}%에서 다른 작품 '{other}'의 이름과 함께 쓰임 → 그 작품의 등장인물·세계·조직 같은 "
+                  "작품 속 용어일 수 있다. 다른 작품 이름이 붙은 예시는 이 작품 얘기로 세지 말고, 이 작품 얘기가 기준에 못 미치면 remove)\n")
         c = co.get(k)
         if c and c["n"] >= 10 and c["co"] >= 0.2:
             h += f"  (주의: 갤 제목의 {int(c['co'] * 100)}%에서 같은 작품의 다른 이름과 함께 쓰임 → 등장인물·작품 속 용어 의심)\n"
