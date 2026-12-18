@@ -10619,8 +10619,9 @@
  },
  "흡혈귀사냥꾼은오늘도흡혈귀들의총애를받는다": {
   "added": "2026-12-19",
-  "needs_review": true,
+  "needs_review": false,
   "platform": "노벨피아",
+  "reviewed": "ai-2026-12-19",
   "source": "https://novelpia.com/novel/233070",
   "status": "연재중",
   "status_checked": "2026-12-19",
