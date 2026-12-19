@@ -56,6 +56,13 @@ def add_work(works, aliases, title, alias=None, via=None, force=False, **info):
         same = next((k for k, w in works.items() if w.get("source") == src), None)
         if same:            # 같은 작품 페이지 = 제목만 바뀐 같은 작품
             wid = same
+    if not force and wid not in works and len(wid) >= 6:
+        # 글자는 같고 순서만 바뀐 제목(땅굴에서선협을숨김 ← 선협에서땅굴을숨김) = 검색 결과의 잘못 적힌 제목.
+        # 새 작품을 만들지 않고 기존 작품에 붙인다 (2026-12-20: 갤 글 제목을 정식 제목으로 받아 가짜 작품이 생겼음)
+        key = sorted(wid)
+        same = next((k for k in works if len(k) == len(wid) and sorted(k) == key), None)
+        if same:
+            wid, title = same, works[same]["title"]
     w = works.setdefault(wid, {"title": title, "added": now_kst().strftime("%Y-%m-%d")})
     for k, v in info.items():
         if v and not w.get(k):
