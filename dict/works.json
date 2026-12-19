@@ -2839,7 +2839,8 @@
  },
  "땅굴에서선협을숨김": {
   "added": "2026-12-20",
-  "needs_review": true,
+  "needs_review": false,
+  "reviewed": "ai-2026-12-20",
   "source": "https://m.dcinside.com/board/eastfantasy/52173?page=2",
   "title": "땅굴에서 선협을 숨김"
  },
