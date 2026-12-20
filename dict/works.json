@@ -1189,6 +1189,11 @@
   "status_source": "google-bulk",
   "title": "괴담 전문 청소부가 되었다"
  },
+ "괴담텔": {
+  "added": "2026-12-21",
+  "source": "https://arca.live/b/novelchannel/117707119",
+  "title": "괴담텔"
+ },
  "괴담학교의경비원이되었다": {
   "added": "2026-11-24",
   "needs_review": false,
@@ -1819,6 +1824,16 @@
   "platform": "노벨피아",
   "source": "https://novelpia.com/novel/136991",
   "title": "남궁 형에게 배우는 보추신공 수련기"
+ },
+ "남극의괴물들": {
+  "added": "2026-12-21",
+  "needs_review": true,
+  "platform": "문피아",
+  "source": "https://m.munpia.com/novel/detail/369800",
+  "status": "완결",
+  "status_checked": "2026-12-21",
+  "status_source": "google-bulk",
+  "title": "남극의 괴물들"
  },
  "남만야수궁의천재수의사": {
   "added": "2026-11-25",
