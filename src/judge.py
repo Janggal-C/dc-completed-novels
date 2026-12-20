@@ -56,6 +56,11 @@ def add_work(works, aliases, title, alias=None, via=None, force=False, **info):
         same = next((k for k, w in works.items() if w.get("source") == src), None)
         if same:            # 같은 작품 페이지 = 제목만 바뀐 같은 작품
             wid = same
+    if not force and wid not in works and aliases.get(wid) in works:
+        # 새 '제목'이 이미 다른 작품의 줄임말이면(괴담텔 → 괴담 호텔 탈출기) 그 작품에 붙인다
+        # (2026-12-21: 아카 글을 출처로 '괴담텔'이라는 가짜 작품이 생기고 괴탐텔이 거기 붙었음)
+        wid = aliases[wid]
+        title = works[wid]["title"]
     if not force and wid not in works and len(wid) >= 6:
         # 글자는 같고 순서만 바뀐 제목(땅굴에서선협을숨김 ← 선협에서땅굴을숨김) = 검색 결과의 잘못 적힌 제목.
         # 새 작품을 만들지 않고 기존 작품에 붙인다 (2026-12-20: 갤 글 제목을 정식 제목으로 받아 가짜 작품이 생겼음)
