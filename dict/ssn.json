@@ -242,7 +242,7 @@
  },
  "7회차용사의스트리밍": {
   "author": "멍멍킴",
-  "checked": "2026-12-14",
+  "checked": "2026-12-21",
   "id": 265135,
   "links": {
    "munpia": "https://www.munpia.com/novel/detail/466794",
@@ -1202,6 +1202,10 @@
    "naver": "https://series.naver.com/novel/detail.series?productNo=14490883"
   },
   "title": "괴담 전문 청소부가 되었다"
+ },
+ "괴담텔": {
+  "checked": "2026-12-21",
+  "miss": true
  },
  "괴담학교의경비원이되었다": {
   "author": "물안개여우",
@@ -4392,8 +4396,9 @@
   "title": "미궁도시의 플레시골렘"
  },
  "미궁의들개들": {
-  "checked": "2026-12-14",
-  "miss": true
+  "checked": "2026-12-21",
+  "miss": true,
+  "misses": 2
  },
  "미궁탐험101": {
   "author": "김두릅",
@@ -4863,7 +4868,7 @@
  },
  "본관은입국심사관입니다": {
   "author": "초록쥐",
-  "checked": "2026-12-14",
+  "checked": "2026-12-21",
   "id": 289451,
   "links": {
    "novelpia": "https://novelpia.com/novel/347837"
@@ -5246,8 +5251,9 @@
   "title": "사신"
  },
  "사이버펑크게임속서브히로인이되었다": {
-  "checked": "2026-12-14",
-  "miss": true
+  "checked": "2026-12-21",
+  "miss": true,
+  "misses": 2
  },
  "사이버펑크게임속성녀가되었다": {
   "author": "밤별구름",
@@ -5426,8 +5432,9 @@
   "title": "선협 농사가 쉽다"
  },
  "선협속거미는복수를꿈꾼다": {
-  "checked": "2026-12-14",
-  "miss": true
+  "checked": "2026-12-21",
+  "miss": true,
+  "misses": 2
  },
  "선협식수련에드래곤하트를더하면": {
   "author": "오늘오후에",
@@ -8439,7 +8446,7 @@
  },
  "재혼황후": {
   "author": "알파타르트",
-  "checked": "2026-12-14",
+  "checked": "2026-12-21",
   "id": 4567,
   "links": {
    "naver": "https://series.naver.com/novel/detail.series?productNo=3713078"
@@ -9071,7 +9078,7 @@
  },
  "주식으로돈벌어써": {
   "author": "딘킨슨",
-  "checked": "2026-12-14",
+  "checked": "2026-12-21",
   "id": 332954,
   "links": {
    "novelpia": "https://novelpia.com/novel/464035"
@@ -11016,7 +11023,7 @@
  },
  "황혼의들개들": {
   "author": "거같이먹읍시다",
-  "checked": "2026-12-14",
+  "checked": "2026-12-21",
   "id": 7,
   "links": {
    "munpia": "https://novel.munpia.com/59955"
