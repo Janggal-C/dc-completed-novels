@@ -2807,8 +2807,9 @@
  "드럼더드림": {
   "added": "2026-12-22",
   "author": "에리카안",
-  "needs_review": true,
+  "needs_review": false,
   "platform": "문피아",
+  "reviewed": "ai-2026-12-22",
   "source": "https://m.munpia.com/novel/detail/319045",
   "status": "연재중",
   "status_checked": "2026-12-22",
