@@ -127,7 +127,11 @@ def audit(days=2, batch=25):
             _remove(aliases, works, k, removed, f"갤에서 주로 다른 낱말 속에서 쓰임 ({s['top'][:3]})")
             checked[k] = "remove"
             todo.remove(k)
-    ex = _samples(todo)
+    # 새로 생긴 작품은 정식 제목이 갤에서 쓰였는지도 본다 (2026-12-22: 드럼 → '드럼 더 드림', 정식 제목은 갤에 0번,
+    # 예시는 원피스 '해방의 드럼'·검머대 인물인데 AI가 7/8 keep)
+    fresh = {aliases[k] for k in todo if k in aliases and works.get(aliases[k], {}).get("added", "") >= since}
+    names = {w: [o for o, x in aliases.items() if x == w] for w in fresh}   # 정식 제목 + 모든 이름
+    ex = _samples(set(todo) | {o for v in names.values() for o in v})
     from .spread import cooccur
     co = cooccur(todo, aliases)
     from .spread import cooccur_other
@@ -170,6 +174,10 @@ def audit(days=2, batch=25):
             # 2026-12-09: 생존갤러리(← 아카데미 생존 갤러리)를 keep 했는데 갤에선 '학원도시 생존 갤러리'와 섞여 쓰였음
             h += (f"  (주의: 정식 제목의 앞부분을 떼고 뒷부분 '{k}'만 남은 꼴 → 같은 뒷부분을 가진 다른 작품(예시 속 다른 앞말)이 "
                   "섞여 있으면 remove. 예: 생존갤러리 ← 아카데미 생존 갤러리 / 학원도시 생존 갤러리)\n")
+        if wid in names and not any(ex.get(o) for o in names[wid] if o != k):
+            h += ("  (주의: 새로 들어온 작품인데 정식 제목도 다른 이름도 갤 제목에 한 번도 안 나옴 → 이 이름만 근거다. "
+                  "예시에 이 작품의 등장인물·설정·화수·작가가 직접 보일 때만 그 작품 얘기로 센다. 다른 유명 작품의 장면·인물"
+                  "(예: 원피스 '해방의 드럼')·일반 뜻이면 세지 말고, 근거가 없으면 remove)\n")
         if title and not in_order(k, title):
             h += ("  (주의: 이름 글자가 연결된 제목에 순서대로 들어 있지 않음 → 오타·숫자 읽기·순서 바꾼 줄임말이 아니면 "
                   "다른 작품 연결 의심. 예시에 연재처·화수·작가가 연결된 작품과 안 맞으면 remove)\n")
