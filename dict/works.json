@@ -2804,6 +2804,17 @@
   "status_source": "google-bulk",
   "title": "듀얼 시스템"
  },
+ "드럼더드림": {
+  "added": "2026-12-22",
+  "author": "에리카안",
+  "needs_review": true,
+  "platform": "문피아",
+  "source": "https://m.munpia.com/novel/detail/319045",
+  "status": "연재중",
+  "status_checked": "2026-12-22",
+  "status_source": "google-bulk",
+  "title": "드럼 더 드림"
+ },
  "드림사이드": {
   "added": "2026-11-25",
   "author": "홍정훈",
@@ -4558,6 +4569,15 @@
   "status_checked": "2026-11-25",
   "status_source": "google-bulk",
   "title": "변방의 외노자"
+ },
+ "변신아니면죽음뿐": {
+  "added": "2026-12-22",
+  "author": "컵라면값인생",
+  "source": "https://ssn.so/series/289654/",
+  "status": "완결",
+  "status_checked": "2026-12-22",
+  "status_source": "google-bulk",
+  "title": "변신 아니면 죽음 뿐"
  },
  "별그리는그림천재": {
   "added": "2026-11-25",
@@ -6843,7 +6863,7 @@
   "platform": "네이버 시리즈",
   "source": "https://series.naver.com/novel/detail.series?productNo=4200133",
   "status": "연재중",
-  "status_checked": "2026-12-11",
+  "status_checked": "2026-12-22",
   "status_source": "google-bulk",
   "title": "역대급 영지 설계사"
  },
