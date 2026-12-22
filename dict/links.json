@@ -371,6 +371,13 @@
   "checked": "2026-11-25",
   "miss": true
  },
+ "피에타": {
+  "checked": "2026-12-23",
+  "links": {
+   "novelpia": "https://novelpia.com/novel/200634"
+  },
+  "via": "claude"
+ },
  "하오문전": {
   "checked": "2026-12-11",
   "miss": true

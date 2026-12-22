@@ -931,6 +931,7 @@
  "격투천재여고생이되었다": {
   "added": "2026-11-25",
   "author": "소설술사",
+  "needs_review": false,
   "platform": "노벨피아",
   "source": "https://namu.wiki/w/%EA%B2%A9%ED%88%AC%20%EC%B2%9C%EC%9E%AC%20%EC%97%AC%EA%B3%A0%EC%83%9D%EC%9D%B4%20%EB%90%98%EC%97%88%EB%8B%A4",
   "status": "연재중",
@@ -9979,6 +9980,13 @@
   "reviewed": "claude-2026-11-25",
   "source": "https://novelpia.com/novel/137606",
   "title": "피안도"
+ },
+ "피에타": {
+  "added": "2026-12-23",
+  "needs_review": false,
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/200634",
+  "title": "피에타"
  },
  "픽미업": {
   "added": "2026-11-24",
