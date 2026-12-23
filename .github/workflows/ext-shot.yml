@@ -14,6 +14,7 @@ permissions:
 jobs:
   shot:
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # 2026-12-24: 설치 단계가 20분 넘게 멈춘 적 있음(평소 2분) — 멈추면 끊고 다시 돌린다
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
