@@ -5523,7 +5523,9 @@
   "status": "연재중",
   "status_checked": "2026-11-25",
   "status_source": "google-bulk",
-  "title": "시간 정지 능력으로 탑 등반"
+  "title": "시간 정지 능력으로 탑 등반",
+  "done_date": "2026-12-22",
+  "done_checked": "claude-2026-12-24"
  },
  "시스터즈가되었다": {
   "added": "2026-11-25",
