@@ -2224,6 +2224,7 @@
  "다크엘프는주사위사기꾼": {
   "added": "2026-11-25",
   "author": "병장개미",
+  "needs_review": false,
   "platform": "네이버 시리즈",
   "source": "https://series.naver.com/novel/detail.series?productNo=14241999",
   "status": "연재중",
@@ -5763,6 +5764,7 @@
  "쌀먹러가너무예쁨": {
   "added": "2026-11-25",
   "author": "암지오",
+  "needs_review": false,
   "platform": "노벨피아",
   "source": "https://novelpia.com/novel/435144",
   "title": "쌀먹러가 너무 예쁨"
