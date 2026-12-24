@@ -150,8 +150,7 @@
  },
  "21세기반로환동전": {
   "author": "검미성",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 127825,
   "links": {
    "joara": "https://www.joara.com/book/1623324",
@@ -161,7 +160,7 @@
    "ridi": "https://ridibooks.com/books/425282844?_rdt_sid=category_books&_rdt_idx=6"
   },
   "r": 4.19,
-  "rc": 1127,
+  "rc": 1145,
   "title": "21세기 반로환동전"
  },
  "25살박사졸업미소녀버튜버아님": {
@@ -272,13 +271,13 @@
  },
  "ai닥터": {
   "author": "한산이가",
-  "checked": "2026-11-25",
+  "checked": "2026-12-25",
   "id": 108443,
   "links": {
    "naver": "https://series.naver.com/novel/detail.series?productNo=5074526"
   },
   "r": 3.79,
-  "rc": 175,
+  "rc": 177,
   "title": "A.I. 닥터"
  },
  "ai세계를여행하는히치하이커를위한안내서": {
@@ -297,15 +296,14 @@
  },
  "a급헌터가살아가는법": {
   "author": "검미성",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 238675,
   "links": {
    "munpia": "https://novel.munpia.com/418893",
    "naver": "https://series.naver.com/novel/detail.series?productNo=11641627"
   },
-  "r": 3.91,
-  "rc": 211,
+  "r": 3.9,
+  "rc": 217,
   "title": "A급 헌터가 살아가는 법"
  },
  "bj소드마스터": {
@@ -459,8 +457,7 @@
  },
  "skt": {
   "author": "김철곤",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 3894,
   "links": {
    "kakao": "https://page.kakao.com/content/69659888",
@@ -830,13 +827,13 @@
  },
  "검술명가막내아들": {
   "author": "황제펭귄",
-  "checked": "2026-11-25",
+  "checked": "2026-12-25",
   "id": 3335,
   "links": {
    "kakao": "https://page.kakao.com/content/52347864"
   },
   "r": 3.05,
-  "rc": 597,
+  "rc": 601,
   "title": "검술명가 막내아들"
  },
  "검은머리미군대원수": {
@@ -1140,13 +1137,13 @@
  },
  "광마회귀": {
   "author": "유진성",
-  "checked": "2026-11-25",
+  "checked": "2026-12-25",
   "id": 94040,
   "links": {
    "naver": "https://series.naver.com/novel/detail.series?productNo=4892207"
   },
-  "r": 4.26,
-  "rc": 2042,
+  "r": 4.25,
+  "rc": 2085,
   "title": "광마회귀"
  },
  "괴담동아리": {
@@ -1462,8 +1459,7 @@
  },
  "귀환자의마법은특별해야합니다": {
   "author": "유소난",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 3365,
   "links": {
    "joara": "https://www.joara.com/book/1590984",
@@ -1471,8 +1467,8 @@
    "naver": "https://series.naver.com/novel/detail.series?productNo=11784111",
    "ridi": "https://ridibooks.com/books/777141377"
   },
-  "r": 2.99,
-  "rc": 215,
+  "r": 3.0,
+  "rc": 212,
   "title": "귀환자의 마법은 특별해야 합니다"
  },
  "귀환했지만총을놓을수는없습니다": {
@@ -1665,6 +1661,10 @@
   },
   "title": "나는 스트리머를 혐오할 이유가 있다"
  },
+ "나는아직그녀를혐오하고있다": {
+  "checked": "2026-12-25",
+  "miss": true
+ },
  "나도인기있고싶어": {
   "author": "십삼중수소",
   "checked": "2026-12-24",
@@ -1810,8 +1810,7 @@
  },
  "나혼자만레벨업": {
   "author": "추공",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 3343,
   "links": {
    "joara": "https://www.joara.com/book/1430230",
@@ -1820,7 +1819,7 @@
    "ridi": "https://ridibooks.com/books/777035894?_rdt_sid=category_books&_rdt_idx=14"
   },
   "r": 3.51,
-  "rc": 2201,
+  "rc": 2224,
   "title": "나 혼자만 레벨업"
  },
  "나혼자만무림힐러": {
@@ -2016,8 +2015,7 @@
  },
  "내가키운s급들": {
   "author": "근서",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 237,
   "links": {
    "joara": "https://www.joara.com/book/1359614",
@@ -2026,8 +2024,8 @@
    "naver": "https://series.naver.com/novel/detail.nhn?productNo=5604401",
    "ridi": "https://ridibooks.com/books/2065016312?_rdt_sid=category_books&_rdt_idx=11"
   },
-  "r": 1.89,
-  "rc": 734,
+  "r": 1.88,
+  "rc": 738,
   "title": "내가 키운 S급들"
  },
  "내고향엔무림인이산다": {
@@ -2390,16 +2388,15 @@
  },
  "달빛조각사": {
   "author": "남희성",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 3340,
   "links": {
    "kakao": "https://page.kakao.com/content/55791238",
    "naver": "https://series.naver.com/novel/detail.nhn?productNo=5778772",
    "ridi": "https://ridibooks.com/books/1377001400?_rdt_sid=category_books&_rdt_idx=12"
   },
-  "r": 3.09,
-  "rc": 1212,
+  "r": 3.1,
+  "rc": 1225,
   "title": "달빛조각사"
  },
  "달의미궁": {
@@ -2429,16 +2426,15 @@
  },
  "당문전": {
   "author": "제이허빈",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 205118,
   "links": {
    "kakao": "https://page.kakao.com/content/65399482",
    "munpia": "https://novel.munpia.com/357452",
    "naver": "https://series.naver.com/novel/detail.series?productNo=12035039"
   },
-  "r": 3.99,
-  "rc": 360,
+  "r": 4.0,
+  "rc": 375,
   "title": "당문전"
  },
  "당선됐더니가족들이후회한다": {
@@ -2669,8 +2665,7 @@
  },
  "던전디펜스": {
   "author": "유헌화",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 3633,
   "links": {
    "kakao": "https://page.kakao.com/content/50281811",
@@ -2678,7 +2673,7 @@
    "ridi": "https://ridibooks.com/books/2036001157"
   },
   "r": 3.35,
-  "rc": 892,
+  "rc": 895,
   "title": "던전 디펜스"
  },
  "던전밥": {
@@ -2714,8 +2709,7 @@
  },
  "데몬소드": {
   "author": "백수귀족.",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 103380,
   "links": {
    "kakao": "https://page.kakao.com/content/56635144",
@@ -2724,7 +2718,7 @@
    "ridi": "https://ridibooks.com/books/2057147555?_rdt_sid=category_books&_rdt_idx=16"
   },
   "r": 3.82,
-  "rc": 321,
+  "rc": 323,
   "title": "데몬 소드"
  },
  "데뷔못하면죽는병걸림": {
@@ -3224,15 +3218,14 @@
  },
  "룬의아이들": {
   "author": "전민희",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 3434,
   "links": {
    "kakao": "https://page.kakao.com/content/51208779",
    "naver": "https://series.naver.com/novel/detail.nhn?productNo=5033830"
   },
   "r": 4.3,
-  "rc": 935,
+  "rc": 939,
   "title": "룬의 아이들"
  },
  "룬의아이들블러디드": {
@@ -3269,12 +3262,12 @@
  },
  "리턴투플레이어": {
   "author": "인덱스",
-  "checked": "2026-11-25",
+  "checked": "2026-12-25",
   "id": 4720,
   "links": {
    "naver": "https://series.naver.com/novel/detail.series?productNo=4046757"
   },
-  "r": 3.15,
+  "r": 3.16,
   "rc": 121,
   "title": "리턴 투 플레이어"
  },
@@ -3568,8 +3561,7 @@
  },
  "마왕은학원에간다": {
   "author": "글쟁이S",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 105415,
   "links": {
    "joara": "https://www.joara.com/book/1648906",
@@ -3577,8 +3569,8 @@
    "naver": "https://series.naver.com/novel/detail.series?productNo=9429451",
    "ridi": "https://ridibooks.com/books/3092019861?_rdt_sid=category_books&_rdt_idx=0"
   },
-  "r": 3.61,
-  "rc": 317,
+  "r": 3.62,
+  "rc": 322,
   "title": "마왕은 학원에 간다"
  },
  "마왕이됐더니전여친들이후회하네": {
@@ -4120,8 +4112,7 @@
  },
  "무림서부": {
   "author": "컵라면.",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 104262,
   "links": {
    "kakao": "https://page.kakao.com/home?seriesId=58248640",
@@ -4130,7 +4121,7 @@
    "ridi": "https://ridibooks.com/books/425250775?_rdt_sid=category-books&_rdt_idx=2"
   },
   "r": 4.17,
-  "rc": 1514,
+  "rc": 1532,
   "title": "무림서부"
  },
  "무림속검은머리외국인": {
@@ -4243,16 +4234,15 @@
  },
  "무한의마법사": {
   "author": "김치우",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 3356,
   "links": {
    "kakao": "https://page.kakao.com/content/65109887",
    "naver": "https://series.naver.com/novel/detail.nhn?productNo=1632047",
    "ridi": "https://ridibooks.com/books/111032225?_rdt_sid=category-books&_rdt_idx=3"
   },
-  "r": 3.02,
-  "rc": 384,
+  "r": 3.04,
+  "rc": 388,
   "title": "무한의 마법사"
  },
  "무한전생시리즈": {
@@ -4271,15 +4261,15 @@
  },
  "무한회귀자인데썰푼다": {
   "author": "신노아",
-  "checked": "2026-11-25",
+  "checked": "2026-12-25",
   "id": 224874,
   "links": {
    "joara": "https://www.joara.com/book/1867748",
    "kakao": "https://page.kakao.com/content/63997595",
    "naver": "https://series.naver.com/novel/detail.series?productNo=13951855"
   },
-  "r": 3.91,
-  "rc": 180,
+  "r": 3.92,
+  "rc": 186,
   "title": "무한 회귀자인데 썰 푼다"
  },
  "무협미연시의오랑캐글쟁이": {
@@ -4659,8 +4649,7 @@
  },
  "방랑기사로살아가는법": {
   "author": "글쓰는기계",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 93609,
   "links": {
    "kakao": "https://page.kakao.com/content/54960767",
@@ -4669,7 +4658,7 @@
    "ridi": "https://ridibooks.com/books/1561007538?_rdt_sid=category-books&_rdt_idx=1"
   },
   "r": 3.72,
-  "rc": 417,
+  "rc": 420,
   "title": "방랑기사로 살아가는 법"
  },
  "방랑마법사의자장가": {
@@ -4703,13 +4692,13 @@
  },
  "배드본블러드": {
   "author": "백수귀족",
-  "checked": "2026-11-25",
+  "checked": "2026-12-25",
   "id": 229095,
   "links": {
    "naver": "https://series.naver.com/novel/detail.series?productNo=12467463"
   },
-  "r": 4.44,
-  "rc": 642,
+  "r": 4.45,
+  "rc": 666,
   "title": "배드 본 블러드"
  },
  "백룸탈출": {
@@ -5617,8 +5606,7 @@
  },
  "세상의끝에서클리어를외치다": {
   "author": "첨G",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 116190,
   "links": {
    "kakao": "https://page.kakao.com/content/58350864",
@@ -5626,8 +5614,8 @@
    "naver": "https://series.naver.com/novel/detail.series?productNo=6630751",
    "ridi": "https://ridibooks.com/books/425254118?_rdt_sid=category_books&_rdt_idx=6"
   },
-  "r": 4.03,
-  "rc": 559,
+  "r": 4.04,
+  "rc": 563,
   "title": "세상의 끝에서 클리어를 외치다"
  },
  "세월의돌": {
@@ -5707,8 +5695,7 @@
  },
  "소설속엑스트라": {
   "author": "지갑송",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 3688,
   "links": {
    "joara": "https://www.joara.com/book/1301411",
@@ -5718,7 +5705,7 @@
    "ridi": "https://ridibooks.com/books/2057055622?_rdt_sid=category_books&_rdt_idx=0"
   },
   "r": 3.47,
-  "rc": 1139,
+  "rc": 1146,
   "title": "소설 속 엑스트라"
  },
  "소설속회귀자를따먹음": {
@@ -5902,15 +5889,14 @@
  },
  "시한부천재가살아남는법": {
   "author": "청시소",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 102611,
   "links": {
    "munpia": "https://novel.munpia.com/229405",
    "naver": "https://series.naver.com/novel/detail.nhn?productNo=5896155"
   },
   "r": 3.72,
-  "rc": 637,
+  "rc": 643,
   "title": "시한부 천재가 살아남는 법"
  },
  "시한부히로인을살리는법": {
@@ -6300,14 +6286,14 @@
  },
  "아카데미에서살아남기": {
   "author": "코리타",
-  "checked": "2026-11-25",
+  "checked": "2026-12-25",
   "id": 105277,
   "links": {
    "munpia": "https://novel.munpia.com/240910",
    "naver": "https://series.naver.com/novel/detail.nhn?productNo=6484753"
   },
   "r": 3.9,
-  "rc": 626,
+  "rc": 635,
   "title": "아카데미에서 살아남기."
  },
  "아카데미에서야설을주웠다": {
@@ -6610,15 +6596,14 @@
  },
  "아포칼립스에집을숨김": {
   "author": "로드워리어",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 203616,
   "links": {
    "munpia": "https://novel.munpia.com/342817",
    "naver": "https://series.naver.com/novel/detail.series?productNo=9599215"
   },
   "r": 3.99,
-  "rc": 881,
+  "rc": 889,
   "title": "아포칼립스에 집을 숨김"
  },
  "아포칼립스의물리치료사가되었다": {
@@ -6849,8 +6834,7 @@
  },
  "악역의엔딩은죽음뿐": {
   "author": "권겨을",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 7824,
   "links": {
    "kakao": "https://page.kakao.com/content/66197097",
@@ -6956,7 +6940,7 @@
  },
  "약먹는천재마법사": {
   "author": "글근육",
-  "checked": "2026-11-25",
+  "checked": "2026-12-25",
   "id": 101394,
   "links": {
    "kakao": "https://page.kakao.com/content/56143162",
@@ -6965,7 +6949,7 @@
    "ridi": "https://ridibooks.com/books/2057137755?_rdt_sid=category_books&_rdt_idx=7"
   },
   "r": 3.85,
-  "rc": 1010,
+  "rc": 1030,
   "title": "약먹는 천재마법사"
  },
  "약빨이신선함": {
@@ -7015,15 +6999,14 @@
  },
  "양치기마법사": {
   "author": "수박복숭아",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 246214,
   "links": {
    "munpia": "https://novel.munpia.com/429248",
    "naver": "https://series.naver.com/novel/detail.series?productNo=11954230"
   },
-  "r": 3.77,
-  "rc": 147,
+  "r": 3.75,
+  "rc": 151,
   "title": "양치기 마법사"
  },
  "어두운바다의등불이되어": {
@@ -7354,8 +7337,7 @@
  },
  "예언의아이가살아남는법": {
   "author": "Cadilet",
-  "checked": "2026-11-25",
-  "done": true,
+  "checked": "2026-12-25",
   "id": 257063,
   "links": {
    "kakao": "https://page.kakao.com/content/68713419",
@@ -7363,8 +7345,8 @@
    "naver": "https://series.naver.com/novel/detail.series?productNo=14011313",
    "ridi": "https://ridibooks.com/books/3586113932"
   },
-  "r": 4.28,
-  "rc": 191,
+  "r": 4.25,
+  "rc": 201,
   "title": "예언의 아이가 살아남는 법"
  },
  "오궁도화": {
