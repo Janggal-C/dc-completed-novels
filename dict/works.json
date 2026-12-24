@@ -1618,6 +1618,14 @@
   "source": "https://novelpia.com/novel/282625",
   "title": "나는 스트리머를 혐오할 이유가 있다"
  },
+ "나는아직그녀를혐오하고있다": {
+  "added": "2026-12-25",
+  "author": "빠야아",
+  "needs_review": true,
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/469583",
+  "title": "나는 아직 그녀를 혐오하고 있다."
+ },
  "나도인기있고싶어": {
   "added": "2026-11-25",
   "author": "십삼중수소",
@@ -5518,14 +5526,14 @@
  "시간정지능력으로탑등반": {
   "added": "2026-11-25",
   "author": "봡바봡",
+  "done_checked": "claude-2026-12-24",
+  "done_date": "2026-12-22",
   "platform": "문피아",
   "source": "https://m.munpia.com/novel/detail/540228",
   "status": "연재중",
   "status_checked": "2026-11-25",
   "status_source": "google-bulk",
-  "title": "시간 정지 능력으로 탑 등반",
-  "done_date": "2026-12-22",
-  "done_checked": "claude-2026-12-24"
+  "title": "시간 정지 능력으로 탑 등반"
  },
  "시스터즈가되었다": {
   "added": "2026-11-25",
@@ -5666,6 +5674,13 @@
   "status_checked": "2026-11-25",
   "status_source": "google-bulk",
   "title": "신화 속 양치기 노예가 되었다"
+ },
+ "실버팰리스": {
+  "added": "2026-12-25",
+  "needs_review": true,
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/21661",
+  "title": "실버 팰리스"
  },
  "심각한강화중독입니다": {
   "added": "2026-11-25",
