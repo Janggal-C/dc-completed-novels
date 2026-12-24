@@ -2743,6 +2743,7 @@
  "동방나비꽃": {
   "added": "2026-11-25",
   "author": "살혼",
+  "needs_review": false,
   "platform": "조아라",
   "source": "https://www.joara.com/book/527925",
   "title": "[동방] 나비꽃"
@@ -5882,6 +5883,7 @@
  "아카데미개망나니교수가되었다": {
   "added": "2026-11-25",
   "author": "울캐시",
+  "needs_review": false,
   "platform": "노벨피아",
   "source": "https://novelpia.com/novel/412444",
   "status": "연재중",
