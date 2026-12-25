@@ -7738,6 +7738,13 @@
   "source": "https://namu.wiki/w/%EC%9D%B4%EC%84%B8%EA%B3%84%EC%97%90%EC%84%9C%20%EC%82%AC%EC%9D%B4%EB%B9%84%EB%A1%9C%20%EC%82%B4%EC%95%84%EB%82%A8%EA%B8%B0",
   "title": "이세계에서 사이비로 살아남기"
  },
+ "이세계의아카데미에서태권도를외치다": {
+  "added": "2026-12-26",
+  "needs_review": true,
+  "platform": "문피아",
+  "source": "https://www.munpia.com/novel/detail/298320",
+  "title": "이세계의 아카데미에서 태권도를 외치다"
+ },
  "이종족난임클리닉을열었다": {
   "added": "2026-12-16",
   "platform": "노벨피아",
@@ -8925,6 +8932,13 @@
   "status_checked": "2026-11-25",
   "status_source": "google-bulk",
   "title": "천마육성 시뮬레이션"
+ },
+ "천마튜브": {
+  "added": "2026-12-26",
+  "author": "낭선",
+  "platform": "노벨피아",
+  "source": "https://novelpia.com/novel/78292",
+  "title": "천마튜브"
  },
  "천마홈즈런던앙복": {
   "added": "2026-11-25",
@@ -10132,10 +10146,14 @@
  },
  "해고당한삼촌이천재기타리스트라고": {
   "added": "2026-11-25",
+  "author": "김불록",
   "needs_review": false,
   "platform": "문피아",
   "reviewed": "claude-2026-11-25",
   "source": "https://m.munpia.com/novel/detail/592421",
+  "status": "연재중",
+  "status_checked": "2026-12-26",
+  "status_source": "google-bulk",
   "title": "해고당한 삼촌이 천재 기타리스트라고?"
  },
  "해고후인생역전": {
