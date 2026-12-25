@@ -6,6 +6,7 @@ name: 매일 수집·집계
 on:
   schedule:
     - cron: "7 17 * * *"     # 매일 한국시간 02:07
+    - cron: "47 18 * * *"    # 예비 03:47 — GitHub가 02:07 예약을 건너뛰는 날(12-25) 대신 돈다. 오늘 실행 기록이 있으면 바로 끝냄
   push:
     paths: [".github/run-now"]
   workflow_dispatch:
@@ -32,14 +33,26 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+      - name: 오늘 이미 돌았나 (예비 예약만)
+        id: guard
+        run: |
+          today=$(TZ=Asia/Seoul date +%F)
+          if [ "${{ github.event.schedule }}" = "47 18 * * *" ] && tail -1 data/daily_log.jsonl | grep -q "\"date\": \"$today"; then
+            echo "오늘($today) 매일 실행 기록이 있어 예비 실행은 건너뜀"
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v6
+        if: steps.guard.outputs.skip != '1'
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
-      - run: npm install -g @anthropic-ai/claude-code
+      - if: steps.guard.outputs.skip != '1'
+        run: pip install -r requirements.txt
+      - if: steps.guard.outputs.skip != '1'
+        run: npm install -g @anthropic-ai/claude-code
       - name: 매일 실행
+        if: steps.guard.outputs.skip != '1'
         run: python -u -m src.daily
       - name: 저장
-        if: always()
+        if: always() && steps.guard.outputs.skip != '1'
         run: bash scripts/commit.sh "매일 실행 $(TZ=Asia/Seoul date '+%F %H:%M')"
