@@ -146,6 +146,7 @@ def run(text):
         checked[k] = stamp
         if k in removed:
             removed.remove(k)
+            logs.append({"kind": "manual", "alias": k, "work": wid, "why": why or "직접 되살림 (removed.json에서 뺌)"})
         note = "기존 작품에 연결" if existing else ("새 작품 등록" if final == title else f"새 작품 등록 (표기 수정: {title} → {final})")
         if before and before != final:
             note += f", 이전 연결 '{before}' 대체"
