@@ -74,6 +74,11 @@ const rows = await mp.locator('.gall-detail-lnktb .subjectin').count();
 const mspans = mp.locator('.gall-detail-lnktb .dcnx');
 const mn = await mspans.count();
 console.log(`모바일 목록: 제목 ${rows}개, 밑줄 줄임말 수: ${mn}`);
+// 밑줄이 0이면 그 시각 목록에 사전 이름이 없었던 건지 확장이 안 붙은 건지 가릴 수 있게 제목을 남긴다 (2026-12-26: PC 2·모바일 0)
+if (mn === 0) {
+  const ts = await mp.locator('.gall-detail-lnktb .subjectin').allInnerTexts();
+  console.log('모바일 목록 제목:', ts.map((t) => t.replace(/\s+/g, ' ').trim()).join(' | '));
+}
 let mshot = 0;
 for (let i = 0; i < mn && mshot < 3; i++) {
   const el = mspans.nth(i);
