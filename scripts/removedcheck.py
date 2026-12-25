@@ -32,6 +32,25 @@ def logged_removals():
     return out
 
 
+def commit_mentions(names):
+    """Claude 커밋 메시지에서 이름이 처음 나온 커밋 — src.manual 제거는 2026-12-26 전엔 autoreview_log에 안 남았음"""
+    import subprocess
+    try:
+        log = subprocess.run(["git", "log", "--author=Claude", "--format=%x00%h %ad %B", "--date=short"],
+                             capture_output=True, text=True, timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    out = {}
+    for entry in reversed(log.split("\x00")):   # 오래된 커밋부터
+        if not entry.strip():
+            continue
+        head = entry.split(" ", 2)
+        for n in names:
+            if n not in out and len(n) >= 2 and n in entry and ("제거" in entry or "지움" in entry or "뺌" in entry):
+                out[n] = f"(이름 나온 제거 커밋) {head[0]} {head[1] if len(head) > 1 else ''}: {entry.split(chr(10))[0][len(head[0]) + 12:][:40]}"
+    return out
+
+
 def main():
     min_w = int(sys.argv[1]) if len(sys.argv) > 1 else 30
     removed = read_json(ALIASES.parent / "removed.json", [])
@@ -44,6 +63,8 @@ def main():
             count[n] += 1
             writers[n].add(r.get("writer"))
     log = logged_removals()
+    rest = [n for n in count if n not in log and len(writers[n]) >= min_w]
+    log.update(commit_mentions(rest))
     rows = sorted(((len(writers[n]), count[n], n) for n in count if len(writers[n]) >= min_w), reverse=True)
     print(f"지운 이름 {len(names)}개 중 작성자 {min_w}명+ {len(rows)}개 (작성자·제목 수, 지운 기록)")
     for w, c, n in rows:

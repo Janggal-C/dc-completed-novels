@@ -109,6 +109,9 @@ def run(text):
     fixed = normalize(unknown_titles, cfg["judge"]["model"])
 
     report = []
+    # 제거·연결 바꾸기는 autoreview_log에 kind manual로 남긴다 — 지운 이유를 나중에 되짚을 수 있게
+    # (2026-12-26: 직접 지운 다크게이머·티르 등이 removedcheck에서 '기록 없음'으로 나왔음). 이유는 환경 변수 MANUAL_WHY
+    logs, why = [], os.environ.get("MANUAL_WHY", "")[:200]
     for alias, title, is_auth in cleaned:
         k = norm_key(alias)
         if is_auth == "report_done":
@@ -125,6 +128,7 @@ def run(text):
             if wid and wid in works and wid not in aliases.values() and works[wid].get("source") != "직접 입력":
                 note += f", 작품 '{works.pop(wid)['title']}'도 삭제"
             report.append(f"- {alias} → {note}")
+            logs.append({"kind": "manual", "alias": k, "work": wid or "", "why": why or "직접 제거"})
             continue
         if is_auth:
             if alias not in authors:
@@ -146,6 +150,8 @@ def run(text):
         if before and before != final:
             note += f", 이전 연결 '{before}' 대체"
         report.append(f"- {alias} → {final} ({note})")
+        if before and before != final:
+            logs.append({"kind": "manual", "alias": k, "work": wid, "why": why or f"직접 연결 (이전 '{before}')"})
 
     write_json(WORKS, works)
     write_json(ALIASES, aliases)
@@ -155,6 +161,11 @@ def run(text):
     write_json(DICT / "reports_done.json", reports_done)
     write_json(DATA / "audit_checked.json", checked)
     save_alias_dates("직접 입력")
+    if logs:
+        stamp_t = now_kst().strftime("%Y-%m-%d %H:%M")
+        with open(DATA / "autoreview_log.jsonl", "a", encoding="utf-8") as f:
+            for r in logs:
+                f.write(json.dumps({"date": stamp_t, **r}, ensure_ascii=False) + "\n")
     msg = "\n".join(report)
     print(msg)
     out = os.environ.get("MANUAL_RESULT")
