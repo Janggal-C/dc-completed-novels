@@ -8,7 +8,7 @@
 |---|---|---|
 | 6시간마다 :23 | 새 글 제목 이어서 수집 | `.github/workflows/fullcrawl.yml` |
 | 02:07 예약 (GitHub 대기로 늦게 시작하기도 함 — 11-26은 02:52 시작·03:36 끝) | 매일 실행 (`src/daily.py`) | `.github/workflows/daily.yml` |
-| 03:47 예비 | 매일 실행 예비 — `data/daily_log.jsonl` 마지막 줄이 오늘이면 바로 끝냄 (2026-12-25 GitHub가 02:07 예약을 건너뛰어 그날 실행이 없었음) | `.github/workflows/daily.yml` |
+| 03:47 예비 | 매일 실행 예비. 02:07·03:47 예약 실행 모두 `data/daily_log.jsonl`에 한국 날짜로 오늘 기록이 있으면 바로 끝냄 — GitHub 예약은 몇 시간씩 늦게 돌 수 있음(12-25 02:07 예약이 06:55에 돌아 손 실행과 겹침). 점검 때 실행이 안 보이면 손으로 돌려도 늦게 온 예약은 저절로 건너뜀 | `.github/workflows/daily.yml` |
 | 끝난 직후 | 보고서·언급·확장 사전 생성 + 사이트 배포 | `.github/workflows/pages.yml` |
 | 04:41 | **Claude 예약 점검** (이 문서) | Claude 예약 작업 "장르소설갤 매일 점검" |
 

@@ -6,7 +6,9 @@ name: 매일 수집·집계
 on:
   schedule:
     - cron: "7 17 * * *"     # 매일 한국시간 02:07
-    - cron: "47 18 * * *"    # 예비 03:47 — GitHub가 02:07 예약을 건너뛰는 날(12-25) 대신 돈다. 오늘 실행 기록이 있으면 바로 끝냄
+    - cron: "47 18 * * *"    # 예비 03:47 — 02:07 예약이 안 돌 때 대신 돈다
+    # 예약 실행은 둘 다, 한국 날짜로 오늘 기록이 이미 있으면 바로 끝낸다.
+    # (12-25 02:07 예약은 건너뛴 게 아니라 4시간 48분 늦게 06:55에 돌아, 04:42 손 실행과 겹쳐 AI 5시간 한도에 걸렸음)
   push:
     paths: [".github/run-now"]
   workflow_dispatch:
@@ -33,12 +35,12 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
-      - name: 오늘 이미 돌았나 (예비 예약만)
+      - name: 오늘 이미 돌았나 (예약 실행만)
         id: guard
         run: |
           today=$(TZ=Asia/Seoul date +%F)
-          if [ "${{ github.event.schedule }}" = "47 18 * * *" ] && tail -1 data/daily_log.jsonl | grep -q "\"date\": \"$today"; then
-            echo "오늘($today) 매일 실행 기록이 있어 예비 실행은 건너뜀"
+          if [ "${{ github.event_name }}" = "schedule" ] && grep -q "\"date\": \"$today" data/daily_log.jsonl; then
+            echo "오늘($today) 매일 실행 기록이 있어 예약 실행(${{ github.event.schedule }})은 건너뜀"
             echo "skip=1" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-python@v6
