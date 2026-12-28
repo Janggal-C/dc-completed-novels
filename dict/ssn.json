@@ -2329,7 +2329,7 @@
  },
  "다크판타지에서살아가는법": {
   "author": "점선",
-  "checked": "2026-12-22",
+  "checked": "2026-12-29",
   "id": 334123,
   "links": {
    "novelpia": "https://novelpia.com/novel/459276"
@@ -3080,6 +3080,10 @@
   "checked": "2026-12-19",
   "miss": true,
   "misses": 3
+ },
+ "로판네토라세물": {
+  "checked": "2026-12-29",
+  "miss": true
  },
  "로판속공무원": {
   "author": "보르지긴",
@@ -4219,6 +4223,10 @@
   "rc": 25,
   "title": "무신급 점소이가 되었다"
  },
+ "무조건네토라레당하는퇴마사": {
+  "checked": "2026-12-29",
+  "miss": true
+ },
  "무직백수계백순": {
   "checked": "2026-12-18",
   "miss": true,
@@ -4816,7 +4824,7 @@
  },
  "변신아니면죽음뿐": {
   "author": "컵라면값인생",
-  "checked": "2026-12-22",
+  "checked": "2026-12-29",
   "id": 289654,
   "links": {
    "novelpia": "https://novelpia.com/novel/142030"
@@ -5988,6 +5996,15 @@
   "r": 4.18,
   "rc": 397,
   "title": "신조협려"
+ },
+ "신투환생": {
+  "author": "대롱닥",
+  "checked": "2026-12-29",
+  "id": 335601,
+  "links": {
+   "naver": "https://series.naver.com/novel/detail.series?productNo=15058851"
+  },
+  "title": "신투환생"
  },
  "신화속양치기노예가되었다": {
   "author": "간다왼쪽",
@@ -7571,6 +7588,17 @@
   "checked": "2026-12-18",
   "miss": true,
   "misses": 3
+ },
+ "외신은온기가필요해요": {
+  "author": "커피향14",
+  "checked": "2026-12-29",
+  "id": 289705,
+  "links": {
+   "novelpia": "https://novelpia.com/novel/283246"
+  },
+  "r": 4.0,
+  "rc": 1,
+  "title": "외신은 온기가 필요해요."
  },
  "외신이쓴마도서를주웠다": {
   "author": "유성우성유",
@@ -9745,7 +9773,7 @@
  },
  "최애가탑에들어갔다": {
   "author": "하얀빛구름",
-  "checked": "2026-12-22",
+  "checked": "2026-12-29",
   "id": 332188,
   "links": {
    "novelpia": "https://novelpia.com/novel/455780"
@@ -10915,7 +10943,7 @@
  },
  "혼밥못하는여마법사의전속요리사": {
   "author": "마력사슴",
-  "checked": "2026-12-22",
+  "checked": "2026-12-29",
   "id": 288642,
   "links": {
    "novelpia": "https://novelpia.com/novel/196657"
@@ -11237,6 +11265,17 @@
    "novelpia": "https://novelpia.com/novel/348778"
   },
   "title": "흑막 가문에게 입양당했다"
+ },
+ "흑막교도소장으로착각당했다": {
+  "author": "사제락",
+  "checked": "2026-12-29",
+  "id": 289422,
+  "links": {
+   "novelpia": "https://novelpia.com/novel/367469"
+  },
+  "r": 2.0,
+  "rc": 1,
+  "title": "흑막 교도소장으로 착각당했다"
  },
  "흑막의소꿉친구가된것같다": {
   "author": "이불짱",
