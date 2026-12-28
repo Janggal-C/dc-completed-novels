@@ -4258,13 +4258,6 @@
   "status_source": "google-bulk",
   "title": "미래에서 온 연애편지"
  },
- "미래일기": {
-  "added": "2026-12-29",
-  "needs_review": true,
-  "platform": "카카오페이지",
-  "source": "https://page.kakao.com/home/%EB%AF%B8%EB%9E%98%EC%9D%BC%EA%B8%B0/47725850",
-  "title": "미래일기"
- },
  "미소녀외신님은애착인간이필요해요": {
   "added": "2026-11-25",
   "platform": "ssn",
@@ -10685,8 +10678,9 @@
  "흑막교도소장으로착각당했다": {
   "added": "2026-12-29",
   "author": "사제락",
-  "needs_review": true,
+  "needs_review": false,
   "platform": "노벨피아",
+  "reviewed": "ai-2026-12-29",
   "source": "https://namu.wiki/w/%ED%9D%91%EB%A7%89%20%EA%B5%90%EB%8F%84%EC%86%8C%EC%9E%A5%EC%9C%BC%EB%A1%9C%20%EC%B0%A9%EA%B0%81%EB%8B%B9%ED%96%88%EB%8B%A4",
   "title": "흑막 교도소장으로 착각당했다"
  },
