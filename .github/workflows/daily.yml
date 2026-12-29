@@ -5,11 +5,14 @@ name: 매일 수집·집계
 # 끝나면 '보고서 페이지 배포'가 보고서·확장 사전을 만들어 올린다. 이후 Claude 예약 점검(약 04:40)이 결과를 검사.
 on:
   schedule:
-    - cron: "37 13 * * *"    # 한국시간 전날 22:37·23:37 — 제때 오면 '오늘 이미 돌았나'에서 바로 끝나고(전날 기록 있음),
-    - cron: "37 14 * * *"    #   GitHub 예약이 4~5시간 늦으면(12-29엔 00:37도 04:41까지 안 옴) 자정 넘어 02~04시에 와서 실제로 돈다
-    - cron: "37 15 * * *"    # 한국시간 00:37 — 12-25부터 GitHub 예약이 3~5시간씩 늦거나 빠져서(12-26·12-27·12-28 02:07·03:47 모두 04:41 점검 전에 안 옴) 더 일찍 한 번 더 건다
-    - cron: "7 17 * * *"     # 매일 한국시간 02:07
-    - cron: "47 18 * * *"    # 예비 03:47 — 02:07 예약이 안 돌 때 대신 돈다
+    # 2026-12-30: GitHub 예약이 4~9시간씩 늦는다(12-29 00:37·02:07·03:47 예약이 09:16·09:58·11:05에 옴, 12-30엔 22:37·23:37·00:37·02:07·03:47 모두 04:41까지 안 옴).
+    # 그래서 저녁(한국 19시 이후)에 온 예약은 '대기' 작업에서 다음 날 00:05까지 기다렸다가 돈다 — 제때 와도, 늦게 와도 자정 넘어 실행됨.
+    - cron: "37 10 * * *"    # 한국시간 19:37 (대기 후 00:05 실행)
+    - cron: "37 12 * * *"    # 한국시간 21:37 (대기 후 00:05 실행)
+    - cron: "37 14 * * *"    # 한국시간 23:37 (대기 후 00:05 실행)
+    - cron: "37 15 * * *"    # 한국시간 00:37
+    - cron: "7 17 * * *"     # 한국시간 02:07
+    - cron: "47 18 * * *"    # 예비 03:47
     # 예약 실행은 모두, 한국 날짜로 오늘 기록이 이미 있으면 바로 끝낸다.
     # (12-25 02:07 예약은 건너뛴 게 아니라 4시간 48분 늦게 06:55에 돌아, 04:42 손 실행과 겹쳐 AI 5시간 한도에 걸렸음)
   push:
@@ -19,14 +22,29 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: fullcrawl-0         # 6시간마다 도는 제목 수집과 겹치지 않게 같은 줄에 세움
-  cancel-in-progress: false
-
 jobs:
+  wait:
+    # 예약이 한국 19시~자정 사이에 오면 다음 날 00:05까지 기다린다(줄 밖에서 기다려 제목 수집을 막지 않음)
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: 자정까지 대기 (저녁에 온 예약만)
+        run: |
+          h=$(TZ=Asia/Seoul date +%-H)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$h" -ge 19 ]; then
+            target=$(TZ=Asia/Seoul date -d "tomorrow 00:05" +%s)
+            secs=$(( target - $(date +%s) ))
+            echo "한국 $(TZ=Asia/Seoul date '+%F %H:%M') 예약(${{ github.event.schedule }}) — ${secs}초 기다렸다가 00:05에 돈다"
+            sleep "$secs"
+          fi
+
   run:
+    needs: wait
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    concurrency:
+      group: fullcrawl-0         # 6시간마다 도는 제목 수집과 겹치지 않게 같은 줄에 세움
+      cancel-in-progress: false
     env:
       WRITER_SALT: ${{ secrets.WRITER_SALT }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
