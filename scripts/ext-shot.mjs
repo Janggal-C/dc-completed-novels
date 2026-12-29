@@ -21,6 +21,12 @@ await sleep(5000);
 const spans = page.locator('td.gall_tit .dcnx');
 const n = await spans.count();
 console.log('밑줄 줄임말 수:', n);
+if (n === 0) {
+  // 0이면 원인을 남긴다: 디시 PC 주소는 2026-12-23부터 가끔 'Just a moment' 확인 페이지(우회하지 않음) — 확장 문제와 구분
+  const title = await page.title();
+  const rows = await page.locator('td.gall_tit').count();
+  console.log(`PC 목록 0 원인 확인: 페이지 제목 "${title}", 목록 제목 칸 ${rows}개${/just a moment|잠시만/i.test(title) ? ' → 확인 페이지라 확장 문제 아님' : ''}`);
+}
 
 // 마우스 포인터 그림 (스크린샷에는 실제 커서가 안 찍혀서 화살표 모양을 그 자리에 얹는다)
 const CURSOR = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="32" viewBox="0 0 22 32"><path d="M1 1 L1 25 L7 19.5 L11.5 30 L15.5 28.2 L11 18 L19.5 18 Z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
