@@ -57,6 +57,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - uses: oven-sh/setup-bun@v2
+        if: matrix.seg == 0
+      - name: 앱 목록 준비 (PC 목록 막힘 대비, 2026-12-31)
+        if: matrix.seg == 0
+        run: mkdir -p ~/dcapp && cp scripts/dc-list-app.mjs ~/dcapp/ && cd ~/dcapp && bun add @green-1052/dcinside.js
       - name: 구간 ${{ matrix.seg }} 수집
         run: python -m src.fullcrawl seg ${{ matrix.seg }}
       - name: 저장

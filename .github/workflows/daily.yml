@@ -73,6 +73,11 @@ jobs:
         run: pip install -r requirements.txt
       - if: steps.guard.outputs.skip != '1'
         run: npm install -g @anthropic-ai/claude-code
+      - uses: oven-sh/setup-bun@v2
+        if: steps.guard.outputs.skip != '1'
+      - name: 앱 목록 준비 (PC 목록 막힘 대비, 2026-12-31)
+        if: steps.guard.outputs.skip != '1'
+        run: mkdir -p ~/dcapp && cp scripts/dc-list-app.mjs ~/dcapp/ && cd ~/dcapp && bun add @green-1052/dcinside.js
       - name: 매일 실행
         if: steps.guard.outputs.skip != '1'
         run: python -u -m src.daily

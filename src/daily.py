@@ -31,8 +31,11 @@ def step(name):
 @step("수집")
 def s_crawl():
     from . import fullcrawl
-    fullcrawl.run(max_minutes=30)
+    st = fullcrawl.run(max_minutes=30)
     fullcrawl.fill_gaps()
+    if st.get("blocked") or st.get("error"):
+        # 2026-12-31: PC 목록 403으로 0쪽 수집인데 '성공'으로 찍혔음 → 실패로 남겨 점검이 바로 보게
+        raise RuntimeError(f"제목 수집 막힘: {st.get('blocked') or st.get('error')} (새 글 {st.get('new', 0)}개)")
 
 
 @step("완결 판정")

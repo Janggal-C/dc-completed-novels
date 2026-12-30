@@ -149,6 +149,53 @@ class Client:
         raise RuntimeError("디시 접속 실패 (재시도 초과). 일시 장애이거나 GitHub 서버 IP가 차단됐을 수 있음")
 
 
+# ---------- 앱 API 목록 (PC 목록이 막혔을 때) ----------
+# 2026-12-30 05시쯤부터 GitHub 서버의 파이썬 요청이 PC 목록(gall.dcinside.com)·모바일 목록(m.dcinside.com) 모두
+# Cloudflare 확인 페이지('Just a moment…', 403)를 받아 제목 수집이 하루 멈췄음. 확인 페이지는 우회하지 않고,
+# 디시 앱 API 목록(gall_list_new.php — 글쓰기에 쓰는 @green-1052/dcinside.js)으로 받는다: scripts/dc-list-app.mjs.
+# 작성자 값(user_id 또는 유동 ip 앞자리)은 PC의 data-uid/data-ip와 같은 값이라 해시가 그대로 이어진다.
+# 날짜는 오늘 글만 시:분, 지난 날 글은 'MM.DD'(시각 00:00:00으로 저장). 한 쪽 약 30개.
+# 앱 API가 사람 확인을 요구하면(종료 코드 3) Blocked로 멈춘다.
+APP_DIR = os.environ.get("DCAPP_DIR", os.path.expanduser("~/dcapp"))
+
+
+class AppClient:
+    def __init__(self, cfg):
+        self.cfg = cfg
+        self.requests = 0
+        self.dev = os.path.join(APP_DIR, "device.json")   # 기기 정보 재사용(쪽마다 새로 등록하지 않게)
+        script = os.path.join(APP_DIR, "dc-list-app.mjs")
+        if not os.path.exists(script):
+            raise RuntimeError(f"앱 목록 스크립트 없음: {script} (워크플로의 '앱 목록 준비' 단계 확인)")
+        self.script = script
+
+    def list_page(self, gid, page):
+        import json
+        import subprocess
+        if self.requests:
+            lo, hi = self.cfg["crawl"]["delay_seconds"]
+            time.sleep(random.uniform(lo, hi))
+        self.requests += 1
+        env = dict(os.environ, DC_DEVICE_FILE=self.dev)
+        r = subprocess.run(["bun", self.script, gid, str(page), str(page)], capture_output=True,
+                           text=True, timeout=180, env=env, cwd=APP_DIR)
+        if r.returncode == 3:
+            raise Blocked("앱 API 사람 확인 요구")
+        if r.returncode != 0:
+            raise RuntimeError(f"앱 목록 실패(쪽 {page}): {r.stderr.strip()[-300:]}")
+        rows = []
+        for line in r.stdout.splitlines():
+            try:
+                x = json.loads(line)
+            except ValueError:
+                continue
+            if not x.get("date"):
+                continue
+            rows.append({"no": int(x["no"]), "title": x["title"], "date": x["date"],
+                         "writer": _writer_hash(x.get("wkey", "")), "replies": int(x.get("replies") or 0)})
+        return rows
+
+
 def walk(client, search_pos, page):
     """(search_pos, page)부터 아래로 내려가며 (pos, page, rows)를 차례로 내놓는다."""
     while True:

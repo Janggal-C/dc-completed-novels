@@ -17,7 +17,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from .common import FULL_STATE, TITLES_DIR, checkpoint, load_config, now_kst, read_json, write_json
-from .crawl import Blocked, Client
+from .crawl import AppClient, Blocked, Client
 
 
 def _path(day, tag=""):
@@ -63,11 +63,22 @@ def load_titles():
 
 class Lister:
     def __init__(self, cfg):
+        self.cfg = cfg
         self.client = Client(cfg)
         self.gid = cfg["gallery_id"]
+        self.app = None   # PC 목록이 막히면(403) 이 실행 동안 앱 API 목록으로 바꿔 받는다 (2026-12-31, crawl.AppClient)
 
     def page(self, n):
-        rows, _ = self.client.fetch({"id": self.gid, "list_num": 100, "page": n})
+        if self.app is None:
+            try:
+                rows, _ = self.client.fetch({"id": self.gid, "list_num": 100, "page": n})
+            except Blocked as e:
+                if self.client.requests > 1:
+                    raise  # 쪽 크기가 달라(PC 100·앱 30) 중간에 바꾸면 쪽 번호가 어긋남 → 다음 실행에서 처음부터 모바일
+                print(f"  PC 목록 막힘({e}) → 앱 API 목록으로 받음", file=sys.stderr, flush=True)
+                self.app = AppClient(self.cfg)
+        if self.app is not None:
+            rows = self.app.list_page(self.gid, n)
         if len(rows) >= 10:
             # 고정글 등 번호가 동떨어진 글 제거 (한 페이지 글번호는 보통 수백 안쪽으로 붙어 있음)
             mid = sorted(r["no"] for r in rows)[len(rows) // 2]
