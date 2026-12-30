@@ -5090,6 +5090,13 @@
   "status_source": "google-bulk",
   "title": "사이킥 위저드"
  },
+ "사조영웅전": {
+  "added": "2026-12-31",
+  "author": "김용",
+  "needs_review": true,
+  "source": "https://namu.wiki/w/%EC%82%AC%EC%A1%B0%EC%98%81%EC%9B%85%EC%A0%84",
+  "title": "사조영웅전"
+ },
  "샤이닝로드": {
   "added": "2026-11-25",
   "author": "더노트",
@@ -5233,6 +5240,16 @@
   "status_checked": "2026-11-25",
   "status_source": "google-bulk",
   "title": "선협의 뱀이 되었다"
+ },
+ "성군순종대왕일대기": {
+  "added": "2026-12-31",
+  "author": "리첼렌",
+  "platform": "네이버 시리즈",
+  "source": "https://series.naver.com/novel/detail.series?productNo=12928232",
+  "status": "완결",
+  "status_checked": "2026-12-31",
+  "status_source": "google-bulk",
+  "title": "성군 순종대왕 일대기"
  },
  "성녀님천박하세요": {
   "added": "2026-11-25",
