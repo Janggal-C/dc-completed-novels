@@ -5,10 +5,10 @@
 import {DCInside, CaptchaRequiredError} from "@green-1052/dcinside.js";
 const dc = new DCInside();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const text = h => String(h ?? "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")
-  .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
-  .replace(/\s+/g, " ").trim();
-const links = h => [...String(h ?? "").matchAll(/https?:\/\/[^\s"'<>]+/g)].map(m => m[0]).filter(u => !/dcinside\.(com|co\.kr)|dcimg/.test(u));
+const ent = t => t.replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+// 본문이 엔티티로 한 번 감싸여 오기도 해서 엔티티를 먼저 풀고 태그를 지운 뒤 한 번 더 푼다
+const text = h => ent(ent(String(h ?? "")).replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/ - dc (official )?App/g, "").replace(/\s+/g, " ").trim();
+const links = h => [...ent(String(h ?? "")).matchAll(/https?:\/\/[^\s"'<>]+/g)].map(m => m[0]).filter(u => !/dcinside\.(com|co\.kr)|dcimg/.test(u));
 for (const [k, no] of process.argv.slice(2).entries()) {
   if (k) await sleep(2500);
   try {
