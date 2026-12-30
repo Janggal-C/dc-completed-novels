@@ -3,6 +3,10 @@ name: 앱 목록 테스트
 # 2026-12-31: PC 목록 403(GitHub 서버) → 앱 API 목록으로 받을 수 있는지 확인용. 저장소에 아무것도 저장하지 않는다.
 on:
   workflow_dispatch:
+    inputs:
+      pages:
+        description: "쪽 범위 (예: 45 46)"
+        default: "1 3"
 
 permissions:
   contents: read
@@ -25,13 +29,13 @@ jobs:
         env:
           DC_LIST_DEBUG: "1"
         run: |
-          bun scripts/dc-list-app.mjs genrenovel 1 3 > out.jsonl
+          bun scripts/dc-list-app.mjs genrenovel ${{ inputs.pages }} > out.jsonl
           echo "줄 수: $(wc -l < out.jsonl)"
           python3 - <<'P'
           import json,re
           rows=[json.loads(l) for l in open('out.jsonl')]
           print('쪽별', {p:sum(1 for r in rows if r['page']==p) for p in {r['page'] for r in rows}})
-          print('날짜 예', [r['date'] for r in rows[:2]], rows[-1]['date'])
+          print('날짜 예', [r['date'] for r in rows[:2]], rows[-1]['date'], '빈 날짜', sum(1 for r in rows if not r['date']))
           print('번호', rows[0]['no'], rows[-1]['no'])
           print('작성자 꼴', sorted({re.sub(r'[a-z]','a',re.sub(r'\d','9',r['wkey']))[:12] for r in rows})[:12])
           print('작성자 빈 값', sum(1 for r in rows if not r['wkey']))

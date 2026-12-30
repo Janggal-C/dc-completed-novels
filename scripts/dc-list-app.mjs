@@ -48,12 +48,13 @@ for (let page = +p0; page <= +p1; page++) {
   if (printedRaw && items[0]) {
     // 필드 이름·날짜 형식만 보여 준다(작성자 값은 안 찍음)
     const it = items[0];
-    console.error("필드:", Object.keys(it).join(","), "| date_time:", it.date_time, "| date:", it.date);
+    console.error("필드:", Object.keys(it).join(","), "| date_time:", it.date_time, "| 끝 글 date_time:", items[items.length-1].date_time);
     printedRaw = false;
   }
   if (!items.length) break;
-  let old = 0;
+  let old = 0, bad = 0;
   for (const it of items) {
+    if (!dateOf(it)) { if (!bad++) console.error(`쪽 ${page}: 날짜 형식 모름 '${it.date_time}'`); }
     const no = +it.no;
     if (+stopNo && no <= +stopNo) old++;
     const wkey = String(it.user_id || it.ip || it.name || "");
