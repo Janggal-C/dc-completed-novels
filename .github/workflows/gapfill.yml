@@ -13,7 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       COMMIT_PATHS: "data/titles data/fullcrawl data/fullcrawl_state.json"
-    timeout-minutes: 30
+      WRITER_SALT: ${{ secrets.WRITER_SALT }}   # 2026-12-31 추가 — 없으면 기본값으로 해시돼 작성자 수가 어긋남
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
@@ -23,6 +24,9 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - uses: oven-sh/setup-bun@v2
+      - name: 앱 목록 준비 (PC 목록 막힘 대비, 2026-12-31)
+        run: mkdir -p ~/dcapp && cp scripts/dc-list-app.mjs ~/dcapp/ && cd ~/dcapp && bun add @green-1052/dcinside.js
       - run: python -m src.fullcrawl fillgaps
       - name: 저장
         if: always()

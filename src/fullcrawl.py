@@ -316,7 +316,7 @@ def fill_gaps(min_gap=40, recent_days=10):
     for lo, hi in gaps:
         n = find_page(L, lambda rows: rows[-1]["no"] < hi)
         got = []
-        for _ in range(60):
+        for _ in range(60 if L.app is None else 200):   # 앱 목록은 한 쪽 30개라 더 많이 넘김
             rows = L.page(n)
             if not rows:
                 break
