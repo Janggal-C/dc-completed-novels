@@ -1,0 +1,27 @@
+name: 갤 글 읽기
+
+# 점검용: 글번호 몇 개의 본문·댓글을 앱 API로 읽어 로그에 출력 (저장소에 아무것도 저장하지 않음).
+# 2026-12-31: 점검 세션의 scripts/gallbody.py(모바일 주소)가 Cloudflare 확인 페이지 403으로 막혀 대신 씀.
+# 실행: gh api -X POST repos/Janggal-C/dc-completed-novels/actions/workflows/gallbody.yml/dispatches -f ref=main -f 'inputs[nos]=12020453 11785239'
+on:
+  workflow_dispatch:
+    inputs:
+      nos:
+        description: "글번호 (빈칸으로 구분, 하루 몇십 개 안쪽)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+      - run: mkdir -p ~/dcapp && cp scripts/dc-read-app.mjs ~/dcapp/ && cd ~/dcapp && bun add @green-1052/dcinside.js
+      - name: 읽기
+        env:
+          NOS: ${{ inputs.nos }}
+        run: cd ~/dcapp && bun dc-read-app.mjs $(echo "$NOS" | tr -cd '0-9 ')

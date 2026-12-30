@@ -1,0 +1,33 @@
+// 갤 글 본문·댓글을 디시 앱 API로 읽어 출력한다 (점검용 — scripts/gallbody.py 대신).
+// 2026-12-31: 모바일 글 주소도 파이썬 요청에 Cloudflare 확인 페이지(403)라 앱 API(gall_view_new·댓글 목록)로 읽는다.
+// 사용: bun scripts/dc-read-app.mjs 글번호 [글번호 ...]   (워크플로 gallbody.yml)
+// 사람 확인이 나오면 멈춘다(우회하지 않음). 작성자 이름은 출력하지 않는다.
+import {DCInside, CaptchaRequiredError} from "@green-1052/dcinside.js";
+const dc = new DCInside();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const text = h => String(h ?? "").replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ")
+  .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
+  .replace(/\s+/g, " ").trim();
+const links = h => [...String(h ?? "").matchAll(/https?:\/\/[^\s"'<>]+/g)].map(m => m[0]).filter(u => !/dcinside\.(com|co\.kr)|dcimg/.test(u));
+for (const [k, no] of process.argv.slice(2).entries()) {
+  if (k) await sleep(2500);
+  try {
+    const a = await dc.articles.read("genrenovel", +no);
+    const vi = a.view_info ?? {}, vm = a.view_main ?? {};
+    console.log(`== ${no} ${vi.subject ?? ""} (${vi.date_time ?? ""})`);
+    console.log(text(vm.memo).slice(0, 1500));
+    const ls = [...new Set(links(vm.memo))];
+    if (ls.length) console.log("  링크:", ls.slice(0, 8).join(" "));
+    try {
+      const c = await dc.comments.list("genrenovel", +no);
+      for (const x of (c.comment_list ?? []).slice(0, 40)) {
+        const t = text(x.comment_memo);
+        if (t && !/^<?dccon|^\s*$/.test(t)) console.log(`  ㄴ ${t.slice(0, 200)}`);
+      }
+    } catch (e) { console.log(`  (댓글 오류 ${e.message})`); }
+  } catch (e) {
+    if (e instanceof CaptchaRequiredError) { console.log("사람 확인 요구 → 멈춤"); process.exit(3); }
+    console.log(`== ${no} (오류 ${e.message})`);
+  }
+  console.log();
+}

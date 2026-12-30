@@ -76,9 +76,12 @@
    - 'AI 멈춤' 실패 = Actions의 AI(`claude -p`, Secret `CLAUDE_CODE_OAUTH_TOKEN`)가 한도·인증 오류로 멈춤(2026-12-16부터 실패로 기록 — 그 전엔 '성공'으로 찍혔음). 'OAuth token revoked'·'401 Invalid bearer token'이면 토큰 교체: **채팅**에서 `tmux -L tok new-session -d` 안에 `claude setup-token`(HOME은 빈 임시 폴더)을 띄우고 화면의 로그인 링크(OSC 8 링크 — `capture-pane -e`로 뽑음)를 사용자에게 줌 → 사용자가 돌려준 코드를 `send-keys`로 넣으면 1년 토큰이 나옴 → 사용자가 Secret 페이지(`settings/secrets/actions/CLAUDE_CODE_OAUTH_TOKEN`)에 붙여 넣음(이 세션의 GitHub 연결로는 Secret 쓰기가 403). 대기 창은 답변이 끝나면 닫힐 수 있어 `setsid nohup tmux -L tok …`로 띄운다. 넣은 값은 `tokcheck.yml`(길이·접두·해시만 출력)로 확인 → `aitest.yml`로 실제 호출 확인 (2026-12-16, 처음엔 다른 값 92자가 들어갔었음). 토큰이 돌아오기 전에는 점검 세션이 `python -m scripts.ai_local`(이 세션의 Claude로 완결 판정·새 단어·보관된 검색 결과 정리·AI 검수·신고)을 돌리고 커밋한다. 밤 실행은 AI가 멈추면 검색 결과만 `dict/search_raw.json`에 보관(30일)
    - '순위' 단계는 2026-12-18에 뺐다: 노벨피아 robots.txt가 `User-agent: *` 전체 `Disallow: /`(검색엔진만 허용)라 우리 수집기는 허용 대상이 아님(12-12부터 403). 다시 넣거나 우회하지 않는다. 11-25~12-11 누적 `data/ranking_history.json`은 보관해 새 단어 후보·충돌 확인에 계속 씀
 2. **수집 공백**: 마지막 수집 제목 시각이 6시간 넘게 멈췄는지, 하루 제목 수가 평소(약 4~6천)보다 크게 적은지
+   - 'daily_log'의 '수집' 성공만 믿지 않는다 — 2026-12-30 05:13 뒤 PC 목록 403(Cloudflare 확인 페이지)으로 0개인데 '성공'으로 찍혔음(2026-12-31부터 막혀 0개면 실패로 남김). `data/titles/<어제>.jsonl.gz` 줄 수·마지막 시각을 직접 본다
+   - 제목 수집(`src/fullcrawl.py` `Lister`)은 PC 목록이 첫 요청에서 막히면 그 실행 동안 **디시 앱 API 목록**(`scripts/dc-list-app.mjs`, bun + @green-1052/dcinside.js, 워크플로의 '앱 목록 준비' 단계가 `~/dcapp`에 설치)으로 받는다. 한 쪽 30개, 날짜는 오늘 글만 시:분('04:45'), 지난 날은 '2026.12.30'(시각 00:00:00). 작성자 값(user_id·유동 ip)은 PC와 같아 해시가 이어진다. 앱 API가 사람 확인을 요구하면(종료 코드 3) 멈춘다(우회 안 함). 확인: `applisttest.yml`(입력 pages 예 '44 46')
 3. **새 줄임말 표본 검사**: `dict/alias_dates.json` 의 최근 1일 추가분 중 최대 20개를 갤 예시와 함께 직접 확인.
    규칙 위반이면 제거(`python -m src.manual "이름 = 제거"`), 잘못 연결이면 바로잡기(`이름 = 정식 제목`)
    - 연결을 바로잡을 때는 같은 말의 다른 표기(스급/s급/쓰급, 겜/게임, 띄어쓰기)도 사전에서 찾아 함께 고친다 — 2026-12-01 스급친만 고치고 s급여친(갤 2,954개 제목)을 9일 놓쳤음
+   - **2026-12-31부터 `gallbody`(모바일 주소)도 Cloudflare 확인 페이지 403** → 갤 글 본문·댓글은 `gallbody.yml` 워크플로(앱 API, `scripts/dc-read-app.mjs`)로 읽는다: `gh api -X POST repos/Janggal-C/dc-completed-novels/actions/workflows/gallbody.yml/dispatches -f ref=main -f 'inputs[nos]=글번호 글번호'` → 실행 로그의 '읽기' 단계. (아래 gallbody 설명은 예전 방법)
    - 갤 글 본문(완결 글·리뷰 글 속 연재처 링크·정식 제목)은 `python -m scripts.gallbody 글번호 …`로 읽는다(모바일 주소. PC 주소는 2026-12-23부터 확인 페이지 — 우회하지 않음. 연달아 많이 읽으면 403이니 하루 몇십 개 안쪽)
    - 정식 제목을 모르는 이름은 갤 제목에서 'X 풀네임·제목 뭐임·원래 제목' 글을 찾아 `gallbody`로 본다 — 답은 **댓글**에 있다(2026-12-30부터 댓글도 출력. 임신교수 → 마법대학 신임교수의 연구생활, 아카게이살 → 아카데미 플레이어를 죽였다를 이렇게 찾음). 댓글 답 하나로 넣지 말고 그 이름의 갤 제목 전체를 기간별로 훑어 다른 작품이 섞였는지 본다(랫따싶: 1월 댓글은 변방계라 했지만 7월 '죽은 랫따싶 말고 오늘의 변방계'·'ts 랫따싶' 등 섞여 되돌림)
    - 가끔(주 1회쯤) works.json `excluded`('웹소설 아님') 작품 중 웹툰화된 웹소설(나무위키 웹툰 문서로 잘못 빠짐)·번역 웹연재(Worm 같은 영미·중국 웹소설 — 포함 규칙 11-30)가 섞였는지 본다(2026-12-30 아카데미 플레이어를 죽였다·Worm 되살림). 되살릴 땐 `excluded`를 빼고 연재처 링크로 source·platform을 고친 뒤 `src.manual`
@@ -136,3 +139,4 @@
 - `scripts/cardnews.py <YYYY-MM> <폴더>`: 결산 카드 5장 HTML(사이트.md 규칙, 배경 장식 없음). 홍보 카드는 디자인 아티팩트를 고정 PNG로 둠(바뀌면 `cardnews` 브랜치 `promo/promo.png` 교체)
 - `scripts/dc-verify.mjs` + `.github/workflows/dc-verify.yml` (수동, 글번호 입력): 올라간 글을 앱 API로 읽어 확인.
 - 막힌 방법(다시 시도하지 않음): 모바일 웹 요청(`@gurumnyang/dcinside.js`)·실제 크롬(Playwright) 모두 글쓰기 화면의 "사람인지 확인" 단계에서 막힘. 구글 검색도 GitHub IP에서는 로봇 확인으로 막힘.
+- 막힌 방법(2026-12-31, 다시 시도하지 않음): GitHub 서버의 파이썬(requests·urllib) 요청은 PC 목록·모바일 목록·모바일 글 본문 모두 Cloudflare 확인 페이지('Just a moment…', 403) — curl은 통과할 때가 있지만 확인 페이지를 피하려고 클라이언트를 흉내 내지 않는다. 목록은 앱 API로 받는다
