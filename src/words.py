@@ -94,10 +94,11 @@ def run(limit=None):
                 authors.append(word); st["author"] += 1
                 done[word] = {"r": "author", "date": today}
             elif r.get("found") and r.get("title"):
+                pre = set(works)
                 wid = add_work(works, aliases, r["title"], alias=word, via="serper-word", author=r.get("author"),
                                platform=r.get("platform"), source=r.get("url"))
                 if wid:
-                    if r.get("confidence") != "high":
+                    if r.get("confidence") != "high" and wid not in pre:  # 기존 작품엔 '확인 필요'를 붙이지 않음(아래 judge 설명)
                         works[wid]["needs_review"] = True; st["low"] += 1
                     set_status(works, wid, r.get("status"), "google-bulk")
                     st["found"] += 1

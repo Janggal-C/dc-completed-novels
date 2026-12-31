@@ -103,10 +103,11 @@ def run():
                 authors.append(name)
                 stats["authors"] += 1
             elif r.get("found") and r.get("title"):
+                pre = set(works)
                 wid = add_work(works, aliases, r["title"], alias=name, via="serper", author=r.get("author"),
                                platform=r.get("platform"), source=r.get("url"))
                 if wid:
-                    if r.get("confidence") != "high":
+                    if r.get("confidence") != "high" and wid not in pre:  # 기존 작품엔 '확인 필요'를 붙이지 않음
                         works[wid]["needs_review"] = True
                     set_status(works, wid, r.get("status"), "google-bulk")
                     stats["found"] += 1

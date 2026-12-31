@@ -214,10 +214,11 @@ def run(cfg=None):
                         unknown.pop(key, None)
                         print(f"  작가로 분류: {a}", flush=True)
                     elif r.get("found") and r.get("title"):
+                        pre = set(works)
                         wid = add_work(works, aliases, r["title"], alias=a, via="google", author=r.get("author"),
                                        platform=r.get("platform"), source=r.get("url"))
                         set_status(works, wid, r.get("status"))
-                        if r.get("confidence") != "high" and wid:
+                        if r.get("confidence") != "high" and wid and wid not in pre:
                             works[wid]["needs_review"] = True
                         stats["found"] += 1
                         unknown.pop(key, None)
@@ -289,11 +290,14 @@ def run(cfg=None):
                 authors_list.append(u["alias"])
                 continue
             if r.get("found") and r.get("title"):
+                pre = set(works)
                 wid = add_work(works, aliases, r["title"], alias=u["alias"], via=kind, author=r.get("author"),
                                platform=r.get("platform"), source=r.get("url"))
                 if kind == "google":
                     set_status(works, wid, r.get("status"))
-                if r.get("confidence") != "high" and wid:
+                # 2027-01-01: 새 이름(군림)이 기존 작품(절대군림, 11-25부터)에 붙으며 '확인 필요'가 켜졌고, AI 검수가 그 이름을
+                # 지우자 '이름 없는 확인 필요 작품' 정리가 기존 작품까지 지웠음 → 이번에 새로 만든 작품에만 붙인다
+                if r.get("confidence") != "high" and wid and wid not in pre:
                     works[wid]["needs_review"] = True
                 stats["found"] += 1
                 cache.pop(key, None)
