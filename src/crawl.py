@@ -8,6 +8,7 @@
 다음 블록은 '다음 검색' 링크의 search_pos 값으로 이동한다.
 """
 import hashlib
+import html
 import os
 import random
 import re
@@ -191,7 +192,14 @@ class AppClient:
                 continue
             if not x.get("date"):
                 continue
-            rows.append({"no": int(x["no"]), "title": x["title"], "date": x["date"],
+            # 앱 API 제목은 HTML 엔티티('&lt;&lt;')가 그대로 와서 줄임말 대조·사이트 예시가 깨졌음 (2027-01-01) — PC 목록(get_text)과 같게 풂
+            t = str(x.get("title") or "")
+            for _ in range(2):
+                t2 = html.unescape(t)
+                if t2 == t:
+                    break
+                t = t2
+            rows.append({"no": int(x["no"]), "title": t, "date": x["date"],
                          "writer": _writer_hash(x.get("wkey", "")), "replies": int(x.get("replies") or 0)})
         return rows
 
