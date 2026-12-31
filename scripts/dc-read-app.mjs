@@ -19,7 +19,7 @@ for (const [k, no] of process.argv.slice(2).entries()) {
       catch (e) { if (e instanceof CaptchaRequiredError || t >= 2 || /삭제|존재하지/.test(e.message)) throw e; await sleep(10000); }
     }
     const vi = a.view_info ?? {}, vm = a.view_main ?? {};
-    console.log(`== ${no} ${vi.subject ?? ""} (${vi.date_time ?? ""})`);
+    console.log(`== ${no} ${ent(String(vi.subject ?? ""))} (${vi.date_time ?? ""})`);
     console.log(text(vm.memo).slice(0, 1500));
     const ls = [...new Set(links(vm.memo))];
     if (ls.length) console.log("  링크:", ls.slice(0, 8).join(" "));
