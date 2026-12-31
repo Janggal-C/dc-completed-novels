@@ -12,7 +12,12 @@ const links = h => [...ent(String(h ?? "")).matchAll(/https?:\/\/[^\s"'<>]+/g)].
 for (const [k, no] of process.argv.slice(2).entries()) {
   if (k) await sleep(2500);
   try {
-    const a = await dc.articles.read("genrenovel", +no);
+    let a;
+    // 2027-01-01: 첫 글에서 기기 등록(GCM)이 한 번 실패해 그 글을 못 읽었음 → 삭제된 글이 아니면 10초 뒤 두 번 더 시도
+    for (let t = 0; ; t++) {
+      try { a = await dc.articles.read("genrenovel", +no); break; }
+      catch (e) { if (e instanceof CaptchaRequiredError || t >= 2 || /삭제|존재하지/.test(e.message)) throw e; await sleep(10000); }
+    }
     const vi = a.view_info ?? {}, vm = a.view_main ?? {};
     console.log(`== ${no} ${vi.subject ?? ""} (${vi.date_time ?? ""})`);
     console.log(text(vm.memo).slice(0, 1500));
