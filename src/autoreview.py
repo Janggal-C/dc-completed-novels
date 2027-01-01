@@ -116,6 +116,12 @@ def audit(days=2, batch=25):
     nr = {w for w, v in works.items() if v.get("needs_review")}
     todo = [k for k, w in aliases.items()
             if k != w and k not in checked and (w in nr or dates.get(k, {}).get("date", "") >= since)]
+    # 2027-01-02: 새 단어가 짧은 정식 제목 그대로면(사자후 → 설봉 '사자후', 구글 high) 이름이 '키 == 작품 id' 하나뿐이라
+    # 검수 대상에서 빠졌음 — 갤 11개 중 10개가 무공 '사자후'. 최근 생긴 작품의 짧은 정식 제목 이름이 유일한 이름이면 검수한다
+    others = {w for k, w in aliases.items() if k != w}
+    todo += [w for w, v in works.items()
+             if v.get("added", "") >= since and aliases.get(w) == w and w not in others and w not in checked
+             and len(w) <= 5 and v.get("source") != "직접 입력"]
     print(f"[검수] 대상 {len(todo)}개", flush=True)
     if not todo:
         return
@@ -175,10 +181,13 @@ def audit(days=2, batch=25):
             # 2026-12-09: 생존갤러리(← 아카데미 생존 갤러리)를 keep 했는데 갤에선 '학원도시 생존 갤러리'와 섞여 쓰였음
             h += (f"  (주의: 정식 제목의 앞부분을 떼고 뒷부분 '{k}'만 남은 꼴 → 같은 뒷부분을 가진 다른 작품(예시 속 다른 앞말)이 "
                   "섞여 있으면 remove. 예: 생존갤러리 ← 아카데미 생존 갤러리 / 학원도시 생존 갤러리)\n")
-        if wid in names and not any(ex.get(o) for o in names[wid] if o != k):
+        if wid != k and wid in names and not any(ex.get(o) for o in names[wid] if o != k):
             h += ("  (주의: 새로 들어온 작품인데 정식 제목도 다른 이름도 갤 제목에 한 번도 안 나옴 → 이 이름만 근거다. "
                   "예시에 이 작품의 등장인물·설정·화수·작가가 직접 보일 때만 그 작품 얘기로 센다. 다른 유명 작품의 장면·인물"
                   "(예: 원피스 '해방의 드럼')·일반 뜻이면 세지 말고, 근거가 없으면 remove)\n")
+        if wid == k:
+            h += ("  (주의: 새로 생긴 작품의 정식 제목 그대로가 유일한 이름 → 제목이 무공·기술·일반 낱말이기도 하면(예: 사자후) "
+                  "예시 중 일반 뜻 비율을 세어 기준에 못 미치면 remove)\n")
         if title and not in_order(k, title):
             h += ("  (주의: 이름 글자가 연결된 제목에 순서대로 들어 있지 않음 → 오타·숫자 읽기·순서 바꾼 줄임말이 아니면 "
                   "다른 작품 연결 의심. 예시에 연재처·화수·작가가 연결된 작품과 안 맞으면 remove)\n")
